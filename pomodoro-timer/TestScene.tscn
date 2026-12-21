@@ -78,7 +78,6 @@ vertical_alignment = 1
 ignore_time_scale = true
 
 [node name="Time_Selection_Section" type="HBoxContainer" parent="." unique_id=2111580100]
-visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -98,20 +97,33 @@ theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
 text = "10 Minutes"
 
-[node name="20 minutes" type="Button" parent="Time_Selection_Section" unique_id=1978461226]
+[node name="VBoxContainer" type="VBoxContainer" parent="Time_Selection_Section" unique_id=1960925354]
+layout_mode = 2
+
+[node name="20 minutes" type="Button" parent="Time_Selection_Section/VBoxContainer" unique_id=1978461226]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
 text = "20 Minutes"
 
-[node name="CustomTime" type="Button" parent="Time_Selection_Section" unique_id=1490863857]
+[node name="PauseTime" type="Button" parent="Time_Selection_Section/VBoxContainer" unique_id=1490863857]
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
-text = "Custom Time"
+toggle_mode = true
+text = "Pause"
+
+[node name="CustomTime" type="Button" parent="Time_Selection_Section" unique_id=173806949]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+toggle_mode = true
+text = "CustomTime"
 
 [connection signal="pressed" from="Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
+[connection signal="toggled" from="Time_Selection_Section/VBoxContainer/PauseTime" to="." method="_on_pause_time_toggled"]

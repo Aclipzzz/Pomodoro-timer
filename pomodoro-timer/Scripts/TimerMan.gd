@@ -1,22 +1,27 @@
 extends Control
 
 @onready var Counter = $Timer
-
 var current_M: int
 var current_S: int
 
 var Has_started = false
-var time_amt
+var Is_Paused: bool
+
 func _on_timer_timeout() -> void:
-	current_M = int(time_amt / 60)
-	current_S = int(time_amt - current_M * 60)
-	$Current_Time.text = "%02d:%02d" % [current_M,current_S]
 	pass # Replace with function body.
 
 func _process(delta: float) -> void:
-	$Current_Time.text = "%02d:%02d" % [current_M,current_S]
-	print("%02d:%02d" % [current_M,current_S])
-	pass
+	if Has_started == false:
+		$Current_Time.text = "%02d:%02d" % [current_M,current_S]
+	else:
+		$Current_Time.visible = true
+		$Current_Time.text = "%02d:%02d" % [current_M,current_S]
+		print( "%02d:%02d" % [current_M,current_S])
+		current_M = int(Counter.time_left / 60)
+		current_S = int(Counter.time_left - current_M * 60)
+
+
+
 
 func _on_start_timer_pressed() -> void:
 	if $Time_Selection_Section.visible == false:
@@ -30,12 +35,19 @@ func _on_start_timer_pressed() -> void:
 
 
 func _on_ten_minutes_pressed() -> void:
-	time_amt = 559
-	Counter.start(time_amt)
-	print(Counter.time_left)
+	StartCountdown(600)
 	pass # Replace with function body.
 
-func StartCountdown():
+func StartCountdown(time_Amount: int):
 	Has_started = true
-	Counter.start(time_amt)
-	pass
+	Counter.start(time_Amount)
+	#$Current_Time.text = "%02d:%02d" % [current_M,current_S]
+
+
+func _on_pause_time_toggled(toggled_on: bool) -> void:
+	Counter.paused = toggled_on
+	pass # Replace with function body.
+
+
+func _on_twenty_minutes_pressed() -> void:
+	pass # Replace with function body.

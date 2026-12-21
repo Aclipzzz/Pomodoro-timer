@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://chxaowy01v1vk"]
+
+[ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
+[ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
+[ext_resource type="Texture2D" uid="uid://b22usr8nbdcdk" path="res://icon.svg" id="2_wicfy"]
+
+[node name="Control" type="Control" unique_id=1237673615]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wicfy")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
+z_index = -6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4281715, 0.50682324, 0.6566422, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=828727310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="Timer Idk" type="TextureRect" parent="CenterContainer" unique_id=1503833174]
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_wicfy")
+
+[node name="Start_Timer_Section" type="HBoxContainer" parent="." unique_id=1460837641]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+alignment = 1
+
+[node name="Start Timer" type="Button" parent="Start_Timer_Section" unique_id=1720086292]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+text = "Start timer"
+
+[node name="Current_Time" type="RichTextLabel" parent="." unique_id=472113430]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -152.0
+offset_right = 152.0
+offset_bottom = 64.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 47
+text = "Timer
+"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1507040668]
+ignore_time_scale = true
+
+[node name="Time_Selection_Section" type="HBoxContainer" parent="." unique_id=2111580100]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+alignment = 1
+
+[node name="10 Minutes" type="Button" parent="Time_Selection_Section" unique_id=1445035025]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+text = "10 Minutes"
+
+[node name="20 minutes" type="Button" parent="Time_Selection_Section" unique_id=1978461226]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+text = "20 Minutes"
+
+[node name="CustomTime" type="Button" parent="Time_Selection_Section" unique_id=1490863857]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+text = "Custom Time"
+
+[connection signal="pressed" from="Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
