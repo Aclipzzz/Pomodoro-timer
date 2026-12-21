@@ -3,12 +3,16 @@
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
 [ext_resource type="Texture2D" uid="uid://b22usr8nbdcdk" path="res://icon.svg" id="2_wicfy"]
+[ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 
-[sub_resource type="Theme" id="Theme_5uqhi"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
+bg_color = Color(0.02745098, 0.02745098, 0.02745098, 0.9411765)
 
-[sub_resource type="Theme" id="Theme_go42g"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
+bg_color = Color(0.29612803, 0.033162102, 0.033162102, 0.8039216)
 
-[sub_resource type="Theme" id="Theme_wicfy"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
+bg_color = Color(0.15848185, 0.19748032, 0.16548467, 1)
 
 [node name="Control" type="Control" unique_id=1237673615]
 layout_mode = 3
@@ -17,23 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_5uqhi")
 script = ExtResource("1_wicfy")
-
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1244459417]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -208.0
-offset_top = -180.0
-offset_right = 208.0
-offset_bottom = 180.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_go42g")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
 z_index = -6
@@ -57,7 +45,6 @@ size_flags_vertical = 4
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1982063097]
 custom_minimum_size = Vector2(501.515, 0)
 layout_mode = 2
-theme = SubResource("Theme_wicfy")
 alignment = 1
 
 [node name="Timer Idk" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=1503833174]
@@ -186,8 +173,138 @@ theme_override_font_sizes/font_size = 38
 toggle_mode = true
 text = "CustomTime"
 
+[node name="Customize TimePanel" type="Panel" parent="." unique_id=874211416]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -336.0
+offset_top = -188.0
+offset_right = 336.0
+offset_bottom = 188.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
+script = ExtResource("4_go42g")
+
+[node name="TopNav" type="VBoxContainer" parent="Customize TimePanel" unique_id=462634525]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_bottom = 24.0
+grow_horizontal = 0
+
+[node name="CloseCustomizePanel" type="Button" parent="Customize TimePanel/TopNav" unique_id=1417170254]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "  X  "
+
+[node name="BottomNav" type="HBoxContainer" parent="Customize TimePanel" unique_id=329987642]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -58.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_constants/separation = 52
+alignment = 1
+
+[node name="Custom_Singal_Done" type="Button" parent="Customize TimePanel/BottomNav" unique_id=1093175213]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_6jjay")
+text = "Done"
+
+[node name="Time_Selector_Text" type="HBoxContainer" parent="Customize TimePanel" unique_id=685101385]
+custom_minimum_size = Vector2(100, 4.045)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -28.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/separation = -14
+alignment = 1
+
+[node name="minute_time_edit" type="TextEdit" parent="Customize TimePanel/Time_Selector_Text" unique_id=629573080]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 45
+placeholder_text = "Minutes"
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+
+[node name="Current_Time" type="RichTextLabel" parent="Customize TimePanel/Time_Selector_Text" unique_id=1162409994]
+custom_minimum_size = Vector2(65.235, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(3.645, -8.985)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 63
+theme_override_font_sizes/bold_font_size = 4
+text = ":"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Second_time_edit" type="TextEdit" parent="Customize TimePanel/Time_Selector_Text" unique_id=322222150]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Seconds"
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+
+[node name="Current_Time" type="RichTextLabel" parent="Customize TimePanel" unique_id=1396460565]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.50131
+offset_top = -91.99999
+offset_right = 313.61646
+offset_bottom = 56.395782
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49866644, 0.49866644)
+size_flags_horizontal = 0
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 77
+text = "Set time"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
 [connection signal="pressed" from="Time_Selection_Section/VBoxContainer/20 minutes" to="." method="_on_twenty_minutes_pressed"]
 [connection signal="toggled" from="Time_Selection_Section/VBoxContainer/PauseTime" to="." method="_on_pause_time_toggled"]
+[connection signal="pressed" from="Customize TimePanel/BottomNav/Custom_Singal_Done" to="." method="_on_custom_singal_done_pressed"]
+[connection signal="pressed" from="Customize TimePanel/BottomNav/Custom_Singal_Done" to="Customize TimePanel" method="_on_custom_singal_done_pressed"]

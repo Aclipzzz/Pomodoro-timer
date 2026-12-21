@@ -9,6 +9,7 @@ var Is_Paused: bool
 
 
 func _ready() -> void:
+	Global.CreateCustomTime.connect(self._CustomTime)
 	get_tree().root.transparent_bg = true
 
 func _on_timer_timeout() -> void:
@@ -56,3 +57,15 @@ func _on_pause_time_toggled(toggled_on: bool) -> void:
 func _on_twenty_minutes_pressed() -> void:
 	StartCountdown(1200)
 	pass # Replace with function body.
+
+
+func _on_custom_singal_done_pressed() -> void:
+#	Global.emit_signal("CreateCustomTime")
+	pass # Replace with function body.
+
+func _CustomTime(CustomTime_M: int, CustomTime_S:int):
+	print(CustomTime_M)
+	var Min_to_seconds = CustomTime_M * 60
+	var total_time = Min_to_seconds + CustomTime_S
+	StartCountdown(total_time)
+	print(CustomTime_S)
