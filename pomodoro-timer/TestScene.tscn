@@ -81,7 +81,7 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.525, 0.525)
 theme_override_fonts/normal_font = ExtResource("1_cguwc")
 theme_override_font_sizes/normal_font_size = 47
-text = "1"
+text = "0"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -127,7 +127,6 @@ vertical_alignment = 1
 one_shot = true
 
 [node name="Time_Selection_Section" type="HBoxContainer" parent="." unique_id=2111580100]
-visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -297,6 +296,41 @@ size_flags_horizontal = 0
 theme_override_fonts/normal_font = ExtResource("1_cguwc")
 theme_override_font_sizes/normal_font_size = 77
 text = "Set time"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CurrentSessionRow" type="HBoxContainer" parent="." unique_id=1329203004]
+propagate_maximum_size = false
+layout_mode = 1
+offset_right = 266.0
+offset_bottom = 41.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Current_Session_txt" type="RichTextLabel" parent="CurrentSessionRow" unique_id=270254216]
+custom_minimum_size = Vector2(248.635, 40.45)
+clip_contents = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 47
+text = "Current session:"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Current_Session_main_txt" type="RichTextLabel" parent="CurrentSessionRow" unique_id=1268446914]
+custom_minimum_size = Vector2(12.935, 0)
+clip_contents = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 47
+text = "0"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1

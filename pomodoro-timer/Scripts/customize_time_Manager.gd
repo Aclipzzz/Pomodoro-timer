@@ -2,6 +2,7 @@ extends Panel
 
 
 func _ready() -> void:
+	Global.SaveGameData()
 	pass
 
 func _on_custom_singal_done_pressed() -> void:
