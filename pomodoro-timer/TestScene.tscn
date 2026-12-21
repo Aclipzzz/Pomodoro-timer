@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
 [ext_resource type="Texture2D" uid="uid://b22usr8nbdcdk" path="res://icon.svg" id="2_wicfy"]
 
+[sub_resource type="Theme" id="Theme_5uqhi"]
+
+[sub_resource type="Theme" id="Theme_go42g"]
+
+[sub_resource type="Theme" id="Theme_wicfy"]
+
 [node name="Control" type="Control" unique_id=1237673615]
 layout_mode = 3
 anchors_preset = 15
@@ -11,7 +17,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_5uqhi")
 script = ExtResource("1_wicfy")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1244459417]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -180.0
+offset_right = 208.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_go42g")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
 z_index = -6
@@ -32,10 +54,50 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 4
 
-[node name="Timer Idk" type="TextureRect" parent="CenterContainer" unique_id=1503833174]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1982063097]
+custom_minimum_size = Vector2(501.515, 0)
+layout_mode = 2
+theme = SubResource("Theme_wicfy")
+alignment = 1
+
+[node name="Timer Idk" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=1503833174]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("2_wicfy")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1715732749]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Current_Time" type="RichTextLabel" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1359914231]
+custom_minimum_size = Vector2(248.635, 40.45)
+clip_contents = false
 layout_mode = 2
 offset_transform_enabled = true
-texture = ExtResource("2_wicfy")
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 47
+text = "Current session:"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Current_Time2" type="RichTextLabel" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1987442529]
+custom_minimum_size = Vector2(12.935, 0)
+clip_contents = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 47
+text = "1"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Start_Timer_Section" type="HBoxContainer" parent="." unique_id=1460837641]
 layout_mode = 1
@@ -78,6 +140,7 @@ vertical_alignment = 1
 ignore_time_scale = true
 
 [node name="Time_Selection_Section" type="HBoxContainer" parent="." unique_id=2111580100]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -126,4 +189,5 @@ text = "CustomTime"
 [connection signal="pressed" from="Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
+[connection signal="pressed" from="Time_Selection_Section/VBoxContainer/20 minutes" to="." method="_on_twenty_minutes_pressed"]
 [connection signal="toggled" from="Time_Selection_Section/VBoxContainer/PauseTime" to="." method="_on_pause_time_toggled"]

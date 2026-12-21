@@ -7,6 +7,10 @@ var current_S: int
 var Has_started = false
 var Is_Paused: bool
 
+
+func _ready() -> void:
+	get_tree().root.transparent_bg = true
+
 func _on_timer_timeout() -> void:
 	pass # Replace with function body.
 
@@ -50,4 +54,5 @@ func _on_pause_time_toggled(toggled_on: bool) -> void:
 
 
 func _on_twenty_minutes_pressed() -> void:
+	StartCountdown(1200)
 	pass # Replace with function body.
