@@ -11,22 +11,21 @@
 			"uuid": "390681d2-9107-4baa-bdb2-78e46462d21a",
 			"title": "Todo",
 			"tasks": [
-				"16787efd-1d1c-42d2-a1a7-fd62938f1904",
-				"81caf703-64db-4c72-b556-a2869bf132b7"
+				"16787efd-1d1c-42d2-a1a7-fd62938f1904"
 			]
 		},
 		{
 			"uuid": "a2fc2936-668a-4d58-83da-0d7a89221d4e",
 			"title": "Doing",
-			"tasks": [
-				"9ed169d3-01d0-419f-ace3-e0116438f869"
-			]
+			"tasks": []
 		},
 		{
 			"uuid": "baf5748d-bce0-4713-b070-b5f9c45c5cb0",
 			"title": "Done",
 			"tasks": [
-				"024fd151-9772-4bf3-a2b6-47840b1d3b8b"
+				"024fd151-9772-4bf3-a2b6-47840b1d3b8b",
+				"9ed169d3-01d0-419f-ace3-e0116438f869",
+				"81caf703-64db-4c72-b556-a2869bf132b7"
 			]
 		}
 	],

@@ -7,12 +7,12 @@ var current_S: int
 var Has_started = false
 var Is_Paused: bool
 
-
 func _ready() -> void:
 	Global.CreateCustomTime.connect(self._CustomTime)
 	get_tree().root.transparent_bg = true
 
 func _on_timer_timeout() -> void:
+	
 	pass # Replace with function body.
 
 func _process(delta: float) -> void:
@@ -31,10 +31,10 @@ func _process(delta: float) -> void:
 func _on_start_timer_pressed() -> void:
 	if $Time_Selection_Section.visible == false:
 		$Time_Selection_Section.visible = true
-		$"Start_Timer_Section/Start Timer".text = "close time"
+		$"Start_Timer_Section/Start Timer".text = "close menu"
 	else:
 		$Time_Selection_Section.visible = false
-		$"Start_Timer_Section/Start Timer".text = "Start time"
+		$"Start_Timer_Section/Start Timer".text = "Open menu"
 		
 	pass # Replace with function body.
 
@@ -66,6 +66,15 @@ func _on_custom_singal_done_pressed() -> void:
 func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 	print(CustomTime_M)
 	var Min_to_seconds = CustomTime_M * 60
-	var total_time = Min_to_seconds + CustomTime_S
-	StartCountdown(total_time)
+	if Min_to_seconds != 0 && CustomTime_S != 0:
+		var total_time = Min_to_seconds + CustomTime_S + 1
+		StartCountdown(total_time)
+	else:
+			var total_time = Min_to_seconds + CustomTime_S + 1
+			StartCountdown(total_time)
 	print(CustomTime_S)
+
+
+func _on_custom_time_pressed() -> void:
+	$Customize_TimePanel.visible = true
+	pass # Replace with function body.

@@ -53,13 +53,13 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 texture = ExtResource("2_wicfy")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1715732749]
+[node name="CurrentSessionRow" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1715732749]
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Current_Time" type="RichTextLabel" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1359914231]
+[node name="Current_Session_txt" type="RichTextLabel" parent="CenterContainer/VBoxContainer/CurrentSessionRow" unique_id=1359914231]
 custom_minimum_size = Vector2(248.635, 40.45)
 clip_contents = false
 layout_mode = 2
@@ -73,7 +73,7 @@ autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Current_Time2" type="RichTextLabel" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1987442529]
+[node name="Current_Session_main_txt" type="RichTextLabel" parent="CenterContainer/VBoxContainer/CurrentSessionRow" unique_id=1987442529]
 custom_minimum_size = Vector2(12.935, 0)
 clip_contents = false
 layout_mode = 2
@@ -103,7 +103,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
-text = "Start timer"
+text = "Open menu"
 
 [node name="Current_Time" type="RichTextLabel" parent="." unique_id=472113430]
 layout_mode = 1
@@ -124,7 +124,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1507040668]
-ignore_time_scale = true
+one_shot = true
 
 [node name="Time_Selection_Section" type="HBoxContainer" parent="." unique_id=2111580100]
 visible = false
@@ -170,10 +170,10 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
-toggle_mode = true
 text = "CustomTime"
 
-[node name="Customize TimePanel" type="Panel" parent="." unique_id=874211416]
+[node name="Customize_TimePanel" type="Panel" parent="." unique_id=874211416]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -189,7 +189,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
 script = ExtResource("4_go42g")
 
-[node name="TopNav" type="VBoxContainer" parent="Customize TimePanel" unique_id=462634525]
+[node name="TopNav" type="VBoxContainer" parent="Customize_TimePanel" unique_id=462634525]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -198,7 +198,7 @@ offset_left = -27.0
 offset_bottom = 24.0
 grow_horizontal = 0
 
-[node name="CloseCustomizePanel" type="Button" parent="Customize TimePanel/TopNav" unique_id=1417170254]
+[node name="CloseCustomizePanel" type="Button" parent="Customize_TimePanel/TopNav" unique_id=1417170254]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -207,7 +207,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "  X  "
 
-[node name="BottomNav" type="HBoxContainer" parent="Customize TimePanel" unique_id=329987642]
+[node name="BottomNav" type="HBoxContainer" parent="Customize_TimePanel" unique_id=329987642]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -221,7 +221,7 @@ offset_transform_enabled = true
 theme_override_constants/separation = 52
 alignment = 1
 
-[node name="Custom_Singal_Done" type="Button" parent="Customize TimePanel/BottomNav" unique_id=1093175213]
+[node name="Custom_Singal_Done" type="Button" parent="Customize_TimePanel/BottomNav" unique_id=1093175213]
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
 size_flags_vertical = 0
@@ -232,7 +232,7 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_6jjay")
 text = "Done"
 
-[node name="Time_Selector_Text" type="HBoxContainer" parent="Customize TimePanel" unique_id=685101385]
+[node name="Time_Selector_Text" type="HBoxContainer" parent="Customize_TimePanel" unique_id=685101385]
 custom_minimum_size = Vector2(100, 4.045)
 layout_mode = 1
 anchors_preset = 14
@@ -247,7 +247,7 @@ offset_transform_enabled = true
 theme_override_constants/separation = -14
 alignment = 1
 
-[node name="minute_time_edit" type="TextEdit" parent="Customize TimePanel/Time_Selector_Text" unique_id=629573080]
+[node name="minute_time_edit" type="TextEdit" parent="Customize_TimePanel/Time_Selector_Text" unique_id=629573080]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_cguwc")
@@ -256,7 +256,7 @@ placeholder_text = "Minutes"
 emoji_menu_enabled = false
 shortcut_keys_enabled = false
 
-[node name="Current_Time" type="RichTextLabel" parent="Customize TimePanel/Time_Selector_Text" unique_id=1162409994]
+[node name="Current_Time" type="RichTextLabel" parent="Customize_TimePanel/Time_Selector_Text" unique_id=1162409994]
 custom_minimum_size = Vector2(65.235, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -270,7 +270,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Second_time_edit" type="TextEdit" parent="Customize TimePanel/Time_Selector_Text" unique_id=322222150]
+[node name="Second_time_edit" type="TextEdit" parent="Customize_TimePanel/Time_Selector_Text" unique_id=322222150]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_cguwc")
@@ -279,7 +279,7 @@ placeholder_text = "Seconds"
 emoji_menu_enabled = false
 shortcut_keys_enabled = false
 
-[node name="Current_Time" type="RichTextLabel" parent="Customize TimePanel" unique_id=1396460565]
+[node name="Current_Time" type="RichTextLabel" parent="Customize_TimePanel" unique_id=1396460565]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -306,5 +306,7 @@ vertical_alignment = 1
 [connection signal="pressed" from="Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
 [connection signal="pressed" from="Time_Selection_Section/VBoxContainer/20 minutes" to="." method="_on_twenty_minutes_pressed"]
 [connection signal="toggled" from="Time_Selection_Section/VBoxContainer/PauseTime" to="." method="_on_pause_time_toggled"]
-[connection signal="pressed" from="Customize TimePanel/BottomNav/Custom_Singal_Done" to="." method="_on_custom_singal_done_pressed"]
-[connection signal="pressed" from="Customize TimePanel/BottomNav/Custom_Singal_Done" to="Customize TimePanel" method="_on_custom_singal_done_pressed"]
+[connection signal="pressed" from="Time_Selection_Section/CustomTime" to="." method="_on_custom_time_pressed"]
+[connection signal="pressed" from="Customize_TimePanel/TopNav/CloseCustomizePanel" to="Customize_TimePanel" method="_on_close_customize_panel_pressed"]
+[connection signal="pressed" from="Customize_TimePanel/BottomNav/Custom_Singal_Done" to="." method="_on_custom_singal_done_pressed"]
+[connection signal="pressed" from="Customize_TimePanel/BottomNav/Custom_Singal_Done" to="Customize_TimePanel" method="_on_custom_singal_done_pressed"]
