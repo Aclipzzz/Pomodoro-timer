@@ -1,8 +1,9 @@
 extends Panel
 
-
 func _ready() -> void:
-	Global.SaveGameData()
+	#Global.SaveGameData()
+	#SaveManager.save_score(5)
+	#print(SaveManager.load_score())
 	pass
 
 func _on_custom_singal_done_pressed() -> void:

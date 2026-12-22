@@ -6,13 +6,20 @@ var current_S: int
 
 var Has_started = false
 var Is_Paused: bool
-
+var ScoreCounter = 0
+@onready var current_Session = $HighSessionRecord/HighScore_Session_main_txt.text
+@onready var Highest_Session = $CenterContainer/VBoxContainer/CurrentSessionRow/Current_Session_main_txt.text
 func _ready() -> void:
+	LoadNewSessionScore()
+	
 	Global.CreateCustomTime.connect(self._CustomTime)
 	get_tree().root.transparent_bg = true
 
 func _on_timer_timeout() -> void:
-	
+	ScoreCounter += 1
+	print(ScoreCounter)
+	Highest_Session = str(ScoreCounter)
+	SaveNewSessionScore()
 	pass # Replace with function body.
 
 func _process(delta: float) -> void:
@@ -21,7 +28,6 @@ func _process(delta: float) -> void:
 	else:
 		$Current_Time.visible = true
 		$Current_Time.text = "%02d:%02d" % [current_M,current_S]
-		print( "%02d:%02d" % [current_M,current_S])
 		current_M = int(Counter.time_left / 60)
 		current_S = int(Counter.time_left - current_M * 60)
 
@@ -64,7 +70,6 @@ func _on_custom_singal_done_pressed() -> void:
 	pass # Replace with function body.
 
 func _CustomTime(CustomTime_M: int, CustomTime_S:int):
-	print(CustomTime_M)
 	var Min_to_seconds = CustomTime_M * 60
 	if Min_to_seconds != 0 && CustomTime_S != 0:
 		var total_time = Min_to_seconds + CustomTime_S + 1
@@ -72,9 +77,23 @@ func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 	else:
 			var total_time = Min_to_seconds + CustomTime_S + 1
 			StartCountdown(total_time)
-	print(CustomTime_S)
 
 
 func _on_custom_time_pressed() -> void:
 	$Customize_TimePanel.visible = true
 	pass # Replace with function body.
+	
+	
+func SaveNewSessionScore():
+	var score = SaveManager.load_score()
+	if int(current_Session) > score:
+		SaveManager.save_score(int(current_Session))
+	else:
+		print("Not yourhighest")
+	#print("score: " + str(score))
+	$HighSessionRecord/HighScore_Session_main_txt.text = str(score)
+
+func LoadNewSessionScore():
+	var LoadScore = SaveManager.load_score()
+	#print("score: " + str(SaveManager.load_score()))
+	$HighSessionRecord/HighScore_Session_main_txt.text = str(LoadScore)
