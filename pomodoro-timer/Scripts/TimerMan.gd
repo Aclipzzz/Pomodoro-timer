@@ -1,14 +1,19 @@
 extends Control
 
-@onready var Counter = $Timer
+@onready var Counter = $Control/Timer
 var current_M: int
 var current_S: int
 
 var Has_started = false
 var Is_Paused: bool
 var ScoreCounter = 0
-@onready var current_Session = $HighSessionRecord/HighScore_Session_main_txt.text
-@onready var Highest_Session = $CenterContainer/VBoxContainer/CurrentSessionRow/Current_Session_main_txt.text
+@onready var current_Session = $Control/HighSessionRecord/HighScore_Session_main_txt.text
+@onready var Highest_Session = $Control/CenterContainer/VBoxContainer/CurrentSessionRow/Current_Session_main_txt.text
+
+var Is_on_ToDo = false
+
+
+
 func _ready() -> void:
 	LoadNewSessionScore()
 	
@@ -24,10 +29,10 @@ func _on_timer_timeout() -> void:
 
 func _process(delta: float) -> void:
 	if Has_started == false:
-		$Current_Time.text = "%02d:%02d" % [current_M,current_S]
+		$Control/Current_Time.text = "%02d:%02d" % [current_M,current_S]
 	else:
-		$Current_Time.visible = true
-		$Current_Time.text = "%02d:%02d" % [current_M,current_S]
+		$Control/Current_Time.visible = true
+		$Control/Current_Time.text = "%02d:%02d" % [current_M,current_S]
 		current_M = int(Counter.time_left / 60)
 		current_S = int(Counter.time_left - current_M * 60)
 
@@ -35,12 +40,12 @@ func _process(delta: float) -> void:
 
 
 func _on_start_timer_pressed() -> void:
-	if $Time_Selection_Section.visible == false:
-		$Time_Selection_Section.visible = true
-		$"Start_Timer_Section/Start Timer".text = "close menu"
+	if $Control/Time_Selection_Section.visible == false:
+		$Control/Time_Selection_Section.visible = true
+		$Control/"Start_Timer_Section/Start Timer".text = "close menu"
 	else:
-		$Time_Selection_Section.visible = false
-		$"Start_Timer_Section/Start Timer".text = "Open menu"
+		$Control/Time_Selection_Section.visible = false
+		$Control/"Start_Timer_Section/Start Timer".text = "Open menu"
 		
 	pass # Replace with function body.
 
@@ -80,7 +85,7 @@ func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 
 
 func _on_custom_time_pressed() -> void:
-	$Customize_TimePanel.visible = true
+	$Control/Customize_TimePanel.visible = true
 	pass # Replace with function body.
 	
 	
@@ -91,9 +96,21 @@ func SaveNewSessionScore():
 	else:
 		print("Not yourhighest")
 	#print("score: " + str(score))
-	$HighSessionRecord/HighScore_Session_main_txt.text = str(score)
+	$Control/HighSessionRecord/HighScore_Session_main_txt.text = str(score)
 
 func LoadNewSessionScore():
 	var LoadScore = SaveManager.load_score()
 	#print("score: " + str(SaveManager.load_score()))
-	$HighSessionRecord/HighScore_Session_main_txt.text = str(LoadScore)
+	$Control/HighSessionRecord/HighScore_Session_main_txt.text = str(LoadScore)
+
+
+func _on_todo_nav_pressed() -> void:
+	if Is_on_ToDo == false:
+		$PomodoroTimer.enabled = false
+		$"To-Do".enabled = true
+		Is_on_ToDo = true
+	else:
+		$PomodoroTimer.enabled = true
+		$"To-Do".enabled = false
+		Is_on_ToDo = false
+	pass # Replace with function body.
