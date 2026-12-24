@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
-[ext_resource type="Resource" uid="uid://1bbs1o1bi34b" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" uid="uid://4kfmo0l0x68h" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
@@ -405,7 +405,7 @@ theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
 text = "|||"
 
-[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967 node_paths=PackedStringArray("Card_Placement", "Task_name", "Task_Detail")]
+[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967 node_paths=PackedStringArray("Card_Placement", "Task_name", "Task_Detail", "TitleText", "Task_Detail_Panel")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.4027778
@@ -422,6 +422,8 @@ Card_Placement = NodePath("UI_Nav")
 Task_name = NodePath("to-do adder/Task_name")
 Task_Detail = NodePath("to-do adder/Task_Detail")
 TaskSave = ExtResource("7_12c36")
+TitleText = NodePath("../Panel/TODO_Text_TITLE")
+Task_Detail_Panel = NodePath("../Panel")
 metadata/_edit_use_anchors_ = true
 
 [node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
@@ -481,7 +483,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Done"
 
-[node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel"]]
+[node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel", "taskTitle"]]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -496,21 +498,21 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("8_5uqhi")
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="ToDo/Panel" unique_id=1206990604]
+[node name="TODO_Text_TITLE" type="RichTextLabel" parent="ToDo/Panel" unique_id=1206990604]
 layout_mode = 0
 offset_left = -1.8950195
 offset_top = 8.0
 offset_right = 540.20996
-offset_bottom = 40.0
+offset_bottom = 64.0
+theme_override_font_sizes/normal_font_size = 40
 text = "TaskDetails"
 
 [node name="TODO_Text_Explain" type="RichTextLabel" parent="ToDo/Panel" unique_id=58666380]
 layout_mode = 0
-offset_top = 56.0
+offset_top = 64.0
 offset_right = 542.105
-offset_bottom = 288.0
-text = "taskDetails
-Balalalalal"
+offset_bottom = 376.0
+text = "placeholder-text"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ToDo/Panel" unique_id=532107735]
 layout_mode = 1
@@ -566,3 +568,4 @@ text = "Mark as complete"
 [connection signal="pressed" from="ToDo/to-do nav" to="." method="_on_todo_nav_pressed"]
 [connection signal="pressed" from="ToDo/Todo/to-do adder/Create_ToDo_Button" to="ToDo/Todo" method="_on_create_to_do_button_pressed"]
 [connection signal="pressed" from="ToDo/Panel/HBoxContainer/Closemenu" to="ToDo/Panel" method="_on_closemenu_pressed"]
+[connection signal="pressed" from="ToDo/Panel/HBoxContainer/MarkAsCompleteTask" to="ToDo/Todo" method="_on_mark_as_complete_task_pressed"]

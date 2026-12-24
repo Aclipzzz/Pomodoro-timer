@@ -11,13 +11,21 @@ extends Panel
 @export var Task_name:TextEdit
 @export var Task_Detail:TextEdit
 @export var TaskSave: Resource
+
+
+@export var TitleText: RichTextLabel
+
+
+@export var Task_Detail_Panel: Panel
+
 func _ready() -> void:
 	if Card_Placement.get_child_count() == 0:
 		#print("empty")
 		for i in TaskSave.tasks:
 			var details = TaskSave.tasks[i]
 			_CreateDICTCard(i, details["Description"])
-			print(i)
+			#print(i)
+#	Global.MarkComplete.connect(self._TaskMarkedDown)
 
 func _CreateCard():
 	if Task_name.text.strip_edges() == "" || Task_Detail.text.strip_edges() == "":
@@ -26,10 +34,10 @@ func _CreateCard():
 	C_I.TitleText = Task_name.text
 	C_I.SubText = Task_Detail.text
 	C_I.position = Card_Placement.position
-	Card_Placement.add_child(C_I)
 	TaskSave._Add_task(Task_name.text, Task_Detail.text)
+	Card_Placement.add_child(C_I)
 	print("wee")
-	print(C_I)
+	#print(C_I)
 
 
 func _CreateDICTCard(Var_title: String, Var_Description: String):
@@ -40,8 +48,23 @@ func _CreateDICTCard(Var_title: String, Var_Description: String):
 	C_I.position = Card_Placement.position
 	Card_Placement.add_child(C_I)
 
-
+func _TaskMarkedDown():
+	for TextChild in Card_Placement.get_children():
+		for TaskDet in TaskSave.tasks:
+			if TextChild.text == TaskDet:
+				#find_child(str(TextChild)).visible = false
+				Global.SlimeMarkedTask.emit(str(TextChild.text))
+	pass
 
 
 func _on_create_to_do_button_pressed() -> void:
 	_CreateCard()
+
+
+func _on_mark_as_complete_task_pressed() -> void:
+	print(Task_name.text)
+	Global.MarkComplete.emit(TitleText.text)
+	TaskSave._Remove_Task(TitleText.text)
+	Task_Detail_Panel.visible = false
+	#print("sent")
+	pass # Replace with function body.

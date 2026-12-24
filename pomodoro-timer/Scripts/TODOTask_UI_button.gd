@@ -5,15 +5,29 @@ var has_Panel_opened: bool
 
 var TitleText: String
 var SubText: String
+
+@export var TaskSave: Resource
+
+
 func _ready() -> void:
+	#Global.MarkComplete.connect(self._TaskMarkedDown)
+	Global.MarkComplete.connect(self._TaskMarkedDown)
 	text = TitleText
 
+func _TaskMarkedDown(completed_title: String):
+	print(completed_title)
+	if completed_title == text:
+		print("getting slimed: ", text)
+		queue_free()
+	pass
 
 func _on_pressed() -> void:
 	LabelPan = get_tree().get_first_node_in_group("TaskPanel")
-	var we = LabelPan.get_node("TODO_Text_Explain")
-	we.text = SubText
-	print(we.text)
+	var Task_Descrip = LabelPan.get_node("TODO_Text_Explain")
+	var Task_Title = LabelPan.get_node("TODO_Text_TITLE")
+	Task_Descrip.text = SubText
+	Task_Title.text =TitleText
+	#print(we.text)
 	if has_Panel_opened == false:
 		LabelPan.visible = true
 		has_Panel_opened = true

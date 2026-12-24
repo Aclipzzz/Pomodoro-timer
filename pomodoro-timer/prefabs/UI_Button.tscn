@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bcbgnskf0aeq5"]
 
 [ext_resource type="Script" uid="uid://r808ky4q7rca" path="res://Scripts/TODOTask_UI_button.gd" id="1_7w3yy"]
+[ext_resource type="Resource" uid="uid://1bbs1o1bi34b" path="res://Resources/TaskINFO.tres" id="2_282iu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
 bg_color = Color(0.29612803, 0.033162102, 0.033162102, 0.8039216)
@@ -21,5 +22,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "live"
 script = ExtResource("1_7w3yy")
 LabelPan = NodePath("")
+TaskSave = ExtResource("2_282iu")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

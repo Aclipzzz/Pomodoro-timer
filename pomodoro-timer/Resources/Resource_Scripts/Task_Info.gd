@@ -22,3 +22,14 @@ func _Add_task(title: String, Description: String) -> void:
 func SaveTask():
 	ResourceSaver.save(self, SAVE_PATH)
 	print("Saved!")
+
+func _Remove_Task(Title: String):
+	if Title.strip_edges() == "":
+		return
+	if tasks.has(Title):
+		tasks.erase(Title)
+		SaveTask()
+		print("removed text")
+	else:
+		print("no tasks found")
+	pass
