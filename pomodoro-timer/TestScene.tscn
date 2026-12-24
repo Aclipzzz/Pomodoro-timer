@@ -481,6 +481,7 @@ theme_override_font_sizes/font_size = 10
 text = "Done"
 
 [node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel"]]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

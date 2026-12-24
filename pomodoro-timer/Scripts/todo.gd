@@ -10,10 +10,14 @@ extends Panel
 @export var Card_Placement: VBoxContainer
 @export var Task_name:TextEdit
 @export var Task_Detail:TextEdit
-
 @export var TaskSave: Resource
 func _ready() -> void:
-	pass
+	if Card_Placement.get_child_count() == 0:
+		#print("empty")
+		for i in TaskSave.tasks:
+			var details = TaskSave.tasks[i]
+			_CreateDICTCard(i, details["Description"])
+			print(i)
 
 func _CreateCard():
 	if Task_name.text.strip_edges() == "" || Task_Detail.text.strip_edges() == "":
@@ -26,6 +30,18 @@ func _CreateCard():
 	TaskSave._Add_task(Task_name.text, Task_Detail.text)
 	print("wee")
 	print(C_I)
+
+
+func _CreateDICTCard(Var_title: String, Var_Description: String):
+	print("making cards!" + Var_title + " " + Var_Description)
+	var C_I = Card.instantiate()
+	C_I.TitleText = Var_title
+	C_I.SubText = Var_Description
+	C_I.position = Card_Placement.position
+	Card_Placement.add_child(C_I)
+
+
+
 
 func _on_create_to_do_button_pressed() -> void:
 	_CreateCard()
