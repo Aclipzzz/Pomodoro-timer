@@ -61,8 +61,6 @@ func _process(delta: float) -> void:
 			if not Under_five_Sec_Remaining.playing:
 				Under_five_Sec_Remaining.play()
 
-			#Under_five_Sec_Remaining.play()
-	
 
 
 
@@ -139,4 +137,9 @@ func _on_todo_nav_pressed() -> void:
 		$PomodoroTimer.enabled = true
 		$"To-Do".enabled = false
 		Is_on_ToDo = false
+	pass # Replace with function body.
+
+
+func _on_task_name_focus_entered() -> void:
+	print("focus")
 	pass # Replace with function body.

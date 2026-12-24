@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://chxaowy01v1vk"]
 
-[ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
-[ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
-[ext_resource type="Resource" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
-[ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
-[ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
-[ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
-[ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
-[ext_resource type="Resource" uid="uid://cocc4hy7mvdqu" path="res://Resources/TaskINFO.tres" id="7_12c36"]
-[ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
-[ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_rxm5d"]
-[ext_resource type="AudioStream" uid="uid://cdtxtbxddw460" path="res://Audio/RINGING.mp3" id="11_7tcvf"]
+[ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_p5x2j"]
+[ext_resource type="Resource" uid="uid://crphbiy2xw0re" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
+[ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_3hf6u"]
+[ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_4mcbk"]
+[ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_mctxq"]
+[ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_nm5af"]
+[ext_resource type="Resource" uid="uid://4bxpmu5fks8t" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
+[ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="8_8s4c3"]
+[ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="9_3slyh"]
+[ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_xtmsi"]
+[ext_resource type="AudioStream" uid="uid://cdtxtbxddw460" path="res://Audio/RINGING.mp3" id="11_anuui"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
 bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
@@ -37,10 +37,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_wicfy")
+script = ExtResource("1_p5x2j")
 current_Session = NodePath("Control/VBoxContainer/CurrentSessionRow/Current_Session_main_txt")
 Highest_Session = NodePath("Control/VBoxContainer/HighSessionRecord/HighScore_Session_main_txt")
-HighSessionSave = ExtResource("2_b3dy1")
+HighSessionSave = ExtResource("2_yvb8b")
 motivation = NodePath("Control/Smart_Quotes")
 Current_Time = NodePath("Control/Current_Time")
 Custom_Time_WARNING = NodePath("Control/Customize_TimePanel/CUSTOM_TIME_WARNING")
@@ -102,7 +102,7 @@ alignment = 1
 custom_minimum_size = Vector2(850, 60)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
@@ -124,7 +124,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
 theme_override_colors/default_color = Color(1, 0.8352941, 0.6627451, 1)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 116
 theme_override_font_sizes/bold_font_size = 30
 text = "Timer
@@ -159,7 +159,7 @@ alignment = 1
 custom_minimum_size = Vector2(400, 70)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
@@ -174,7 +174,7 @@ theme_override_constants/separation = 27
 custom_minimum_size = Vector2(400, 70)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
@@ -186,7 +186,7 @@ icon_alignment = 1
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
@@ -198,7 +198,7 @@ text = "Pause"
 custom_minimum_size = Vector2(400, 70)
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
@@ -221,7 +221,7 @@ offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
-script = ExtResource("4_go42g")
+script = ExtResource("4_4mcbk")
 Custom_Time_WARNING = NodePath("CUSTOM_TIME_WARNING")
 
 [node name="TopNav" type="VBoxContainer" parent="Control/Customize_TimePanel" unique_id=462634525]
@@ -263,7 +263,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
@@ -288,7 +288,7 @@ alignment = 1
 [node name="minute_time_edit" type="TextEdit" parent="Control/Customize_TimePanel/Time_Selector_Text" unique_id=629573080]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 45
 placeholder_text = "Minutes"
 emoji_menu_enabled = false
@@ -300,7 +300,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(3.645, -8.985)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 63
 theme_override_font_sizes/bold_font_size = 4
 text = ":"
@@ -311,7 +311,7 @@ vertical_alignment = 1
 [node name="Second_time_edit" type="TextEdit" parent="Control/Customize_TimePanel/Time_Selector_Text" unique_id=322222150]
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 40
 placeholder_text = "Seconds"
 emoji_menu_enabled = false
@@ -332,7 +332,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.49866644, 0.49866644)
 size_flags_horizontal = 0
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 77
 text = "Set time"
 scroll_active = false
@@ -356,7 +356,7 @@ scale = Vector2(0.24185795, 0.24185795)
 pivot_offset = Vector2(627.4502, 43.2724)
 size_flags_horizontal = 0
 theme_override_colors/default_color = Color(1, 0, 0, 1)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 77
 text = "please set values for both boxes!"
 scroll_active = false
@@ -371,7 +371,7 @@ offset_top = 584.0
 offset_right = 130.0
 offset_bottom = 638.0
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 text = "to-do"
 
@@ -406,7 +406,7 @@ custom_minimum_size = Vector2(190.15, 19.745)
 clip_contents = false
 layout_mode = 2
 offset_transform_scale = Vector2(0.525, 0.525)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 19
 text = "Current session:"
 scroll_active = false
@@ -420,7 +420,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(-7.885, -2.555)
 offset_transform_scale = Vector2(0.71, 0.71)
 offset_transform_pivot = Vector2(-58.19, 2.505)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 26
 text = "0"
 scroll_active = false
@@ -443,7 +443,7 @@ clip_contents = false
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(0.525, 0.525)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 47
 text = "Highest Session:"
 scroll_active = false
@@ -457,7 +457,7 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(1.54, 5.57)
 offset_transform_pivot = Vector2(-58.19, 2.505)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 35
 text = "0"
 scroll_active = false
@@ -476,7 +476,7 @@ grow_horizontal = 2
 size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_colors/default_color = Color(1, 0.8352941, 0.6627451, 1)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 19
 theme_override_font_sizes/bold_font_size = 30
 text = "Deep motivational stuff"
@@ -507,7 +507,7 @@ offset_right = 88.0
 offset_bottom = 638.0
 scale = Vector2(0.5599992, 1)
 size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 38
 text = "|||"
 
@@ -521,12 +521,12 @@ offset_right = -84.62634
 offset_bottom = -189.4018
 scale = Vector2(1.59387, 1.59387)
 theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
-script = ExtResource("5_sreuk")
-Card = ExtResource("6_tq6uv")
+script = ExtResource("5_mctxq")
+Card = ExtResource("6_nm5af")
 Card_Placement = NodePath("UI_Nav")
 Task_name = NodePath("to-do adder/Task_name")
 Task_Detail = NodePath("to-do adder/Task_Detail")
-TaskSave = ExtResource("7_12c36")
+TaskSave = ExtResource("7_x0cd2")
 TitleText = NodePath("../Panel/TODO_Text_TITLE")
 Task_Detail_Panel = NodePath("../Panel")
 metadata/_edit_use_anchors_ = true
@@ -540,7 +540,7 @@ offset_top = 2.509615
 offset_right = 165.63458
 offset_bottom = 22.586535
 offset_transform_scale = Vector2(0.525, 0.525)
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 9
 text = "Your current TO-DO list task!"
 scroll_active = false
@@ -562,7 +562,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 
-[node name="TaskDetailTween" parent="ToDo/Todo/CloseCustomizePanel" unique_id=1321173610 instance=ExtResource("7_5uqhi")]
+[node name="TaskDetailTween" parent="ToDo/Todo/CloseCustomizePanel" unique_id=1321173610 instance=ExtResource("8_8s4c3")]
 
 [node name="UI_Nav" type="VBoxContainer" parent="ToDo/Todo" unique_id=1423729]
 clip_contents = true
@@ -589,14 +589,14 @@ grow_horizontal = 0
 [node name="Task_name" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=109179471]
 custom_minimum_size = Vector2(58.08, 37.495)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 13
 placeholder_text = "task title"
 
 [node name="Task_Detail" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=1233317135]
 custom_minimum_size = Vector2(58.08, 49.765)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 13
 placeholder_text = "Write your details here!"
 wrap_mode = 1
@@ -604,7 +604,7 @@ wrap_mode = 1
 [node name="Create_ToDo_Button" type="Button" parent="ToDo/Todo/to-do adder" unique_id=1123399363]
 custom_minimum_size = Vector2(58.08, -7.57)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_fonts/font = ExtResource("3_3hf6u")
 theme_override_font_sizes/font_size = 15
 text = "Add Task"
 
@@ -623,7 +623,7 @@ offset_bottom = 324.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_e3ffy")
-script = ExtResource("8_5uqhi")
+script = ExtResource("9_3slyh")
 
 [node name="TODO_Text_TITLE" type="RichTextLabel" parent="ToDo/Panel" unique_id=1206990604]
 modulate = Color(0.9019608, 0.92941177, 0.9529412, 1)
@@ -632,7 +632,7 @@ offset_left = 6.1049805
 offset_top = 5.0
 offset_right = 392.0
 offset_bottom = 56.0
-theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 28
 text = "TaskDetails"
 
@@ -685,13 +685,13 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "Mark as complete"
 
 [node name="Last5SecCountdown" type="AudioStreamPlayer2D" parent="." unique_id=403752456]
-stream = ExtResource("10_rxm5d")
+stream = ExtResource("10_xtmsi")
 
 [node name="under5Sec" type="AudioStreamPlayer" parent="." unique_id=985420888]
-stream = ExtResource("10_rxm5d")
+stream = ExtResource("10_xtmsi")
 
 [node name="TimesUP" type="AudioStreamPlayer" parent="." unique_id=276690718]
-stream = ExtResource("11_7tcvf")
+stream = ExtResource("11_anuui")
 
 [connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
@@ -703,6 +703,7 @@ stream = ExtResource("11_7tcvf")
 [connection signal="pressed" from="Control/Customize_TimePanel/BottomNav/Custom_Singal_Done" to="Control/Customize_TimePanel" method="_on_custom_singal_done_pressed"]
 [connection signal="pressed" from="Control/to-do nav" to="." method="_on_todo_nav_pressed"]
 [connection signal="pressed" from="ToDo/to-do nav" to="." method="_on_todo_nav_pressed"]
+[connection signal="focus_entered" from="ToDo/Todo/to-do adder/Task_name" to="ToDo/Todo" method="_on_task_name_focus_entered"]
 [connection signal="pressed" from="ToDo/Todo/to-do adder/Create_ToDo_Button" to="ToDo/Todo" method="_on_create_to_do_button_pressed"]
 [connection signal="pressed" from="ToDo/Panel/HBoxContainer/Closemenu" to="ToDo/Panel" method="_on_closemenu_pressed"]
 [connection signal="pressed" from="ToDo/Panel/HBoxContainer/MarkAsCompleteTask" to="ToDo/Todo" method="_on_mark_as_complete_task_pressed"]

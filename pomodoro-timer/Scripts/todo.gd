@@ -18,6 +18,9 @@ extends Panel
 
 @export var Task_Detail_Panel: Panel
 
+func _process(delta: float) -> void:
+	pass
+
 func _ready() -> void:
 	if Card_Placement.get_child_count() == 0:
 		#print("empty")
@@ -30,6 +33,15 @@ func _ready() -> void:
 func _CreateCard():
 	if Task_name.text.strip_edges() == "" || Task_Detail.text.strip_edges() == "":
 		return
+	for TextChild in Card_Placement.get_children():
+		for TaskDet in TaskSave.tasks:
+			if Task_name.text == TaskDet:
+				Task_name.clear()
+				Task_name.placeholder_text = "Already Exists!"
+				return
+				#find_child(str(TextChild)).visible = false
+				#Global.SlimeMarkedTask.emit(str(TextChild.text))
+				
 	var C_I = Card.instantiate()
 	C_I.TitleText = Task_name.text
 	C_I.SubText = Task_Detail.text
@@ -69,4 +81,9 @@ func _on_mark_as_complete_task_pressed() -> void:
 	TaskSave._Remove_Task(TitleText.text)
 	Task_Detail_Panel.visible = false
 	#print("sent")
+	pass # Replace with function body.
+
+
+func _on_task_name_focus_entered() -> void:
+	Task_name.placeholder_text = "task title"
 	pass # Replace with function body.
