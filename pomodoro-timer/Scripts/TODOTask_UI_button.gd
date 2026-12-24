@@ -7,12 +7,12 @@ var TitleText: String
 var SubText: String
 
 @export var TaskSave: Resource
-
+@export  var Rich_Text: RichTextLabel
 
 func _ready() -> void:
 	#Global.MarkComplete.connect(self._TaskMarkedDown)
 	Global.MarkComplete.connect(self._TaskMarkedDown)
-	text = TitleText
+	Rich_Text.text = TitleText
 
 func _TaskMarkedDown(completed_title: String):
 	print(completed_title)

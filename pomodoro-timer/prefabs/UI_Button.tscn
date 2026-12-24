@@ -1,27 +1,37 @@
 [gd_scene format=3 uid="uid://bcbgnskf0aeq5"]
 
 [ext_resource type="Script" uid="uid://r808ky4q7rca" path="res://Scripts/TODOTask_UI_button.gd" id="1_7w3yy"]
-[ext_resource type="Resource" uid="uid://1bbs1o1bi34b" path="res://Resources/TaskINFO.tres" id="2_282iu"]
+[ext_resource type="Resource" uid="uid://d0g8lgqnqiosg" path="res://Resources/TaskINFO.tres" id="2_282iu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
 bg_color = Color(0.29612803, 0.033162102, 0.033162102, 0.8039216)
 
-[node name="CloseCustomizePanel" type="Button" unique_id=1416990921 node_paths=PackedStringArray("LabelPan")]
+[node name="CloseCustomizePanel" type="Button" unique_id=1416990921 node_paths=PackedStringArray("LabelPan", "Rich_Text")]
 custom_minimum_size = Vector2(209.895, 0)
-custom_maximum_size = Vector2(195.44, -1)
-offset_left = -104.0
+custom_maximum_size = Vector2(160.185, -1)
+offset_left = -80.0
 offset_top = -16.0
-offset_right = 105.89502
-offset_bottom = 7.0
+offset_right = 80.185
+offset_bottom = 40.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
 theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
-text = "live"
+text = "  "
 script = ExtResource("1_7w3yy")
 LabelPan = NodePath("")
 TaskSave = ExtResource("2_282iu")
+Rich_Text = NodePath("RichTextLabel")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1603311950]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 16.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 10
+text = "asdasdasd"
+scroll_active = false
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
