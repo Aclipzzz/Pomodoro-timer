@@ -9,12 +9,14 @@ extends Panel
 @export var Card: PackedScene
 @export var Card_Placement: VBoxContainer
 @export var Task_name:TextEdit
+@export var Task_Detail:TextEdit
 func _ready() -> void:
 	pass
 
 func _CreateCard():
 	var C_I = Card.instantiate()
-	C_I.text = Task_name.text
+	C_I.TitleText = Task_name.text
+	C_I.SubText = Task_Detail.text
 	C_I.position = Card_Placement.position
 	Card_Placement.add_child(C_I)
 	print("wee")

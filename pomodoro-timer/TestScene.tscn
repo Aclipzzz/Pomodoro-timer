@@ -403,7 +403,7 @@ theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
 text = "|||"
 
-[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967 node_paths=PackedStringArray("Card_Placement", "Task_name")]
+[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967 node_paths=PackedStringArray("Card_Placement", "Task_name", "Task_Detail")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.4027778
@@ -417,7 +417,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
 script = ExtResource("5_sreuk")
 Card = ExtResource("6_tq6uv")
 Card_Placement = NodePath("UI_Nav")
-Task_name = NodePath("to-do adder/Task_Detail")
+Task_name = NodePath("to-do adder/Task_name")
+Task_Detail = NodePath("to-do adder/Task_Detail")
 metadata/_edit_use_anchors_ = true
 
 [node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
@@ -438,13 +439,14 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "tsijsiafjaskdfmaskfmaskdfmaskdfmasklfmaskfmasfasfdasfsghjtgj"
 
 [node name="UI_Nav" type="VBoxContainer" parent="ToDo/Todo" unique_id=1423729]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -210.80768
 offset_top = 32.0
-offset_bottom = 288.0
+offset_bottom = 260.99994
 grow_horizontal = 0
 
 [node name="to-do adder" type="VBoxContainer" parent="ToDo/Todo" unique_id=2100480266]
@@ -476,12 +478,57 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Done"
 
-[node name="CloseCustomizePanel2" parent="ToDo/Todo" unique_id=1416990921 instance=ExtResource("6_tq6uv")]
+[node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel"]]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.0
+offset_top = -268.0
+offset_right = 310.10498
+offset_bottom = 187.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ToDo/Panel" unique_id=1206990604]
 layout_mode = 0
-offset_left = -757.9037
-offset_top = 210.80765
-offset_right = -548.00867
-offset_bottom = 233.80765
+offset_left = -1.8950195
+offset_top = 8.0
+offset_right = 540.20996
+offset_bottom = 40.0
+text = "TaskDetails"
+
+[node name="TODO_Text_Explain" type="RichTextLabel" parent="ToDo/Panel" unique_id=58666380]
+layout_mode = 0
+offset_top = 56.0
+offset_right = 542.105
+offset_bottom = 288.0
+text = "taskDetails
+Balalalalal"
+
+[node name="ok" type="Button" parent="ToDo/Panel" unique_id=2131030500]
+custom_minimum_size = Vector2(0, -7.57)
+layout_mode = 0
+offset_left = 72.0
+offset_top = 416.0
+offset_right = 200.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 10
+text = "Done"
+
+[node name="ok2" type="Button" parent="ToDo/Panel" unique_id=2013327076]
+custom_minimum_size = Vector2(0, -7.57)
+layout_mode = 0
+offset_left = 256.0
+offset_top = 416.0
+offset_right = 384.0
+offset_bottom = 440.0
+theme_override_font_sizes/font_size = 10
+text = "TaskComplete"
 
 [connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
