@@ -1,32 +1,25 @@
-[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://j7y2nf017j6k"]
+[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://b786fdong4kkf"]
 
 [ext_resource type="Script" uid="uid://d22opkvcvxspk" path="res://Resources/Resource_Scripts/Task_Info.gd" id="1_e3ffy"]
 
 [resource]
 script = ExtResource("1_e3ffy")
 tasks = {
-"12313": {
-"Description": "wee 1234",
+"Drink Water!": {
+"Description": "sad",
 "done": false
 },
-"12321": {
-"Description": "sdasd",
+"Make sure to Blink!": {
+"Description": "Oh no, blink!!!",
 "done": false
 },
-"231234152376": {
-"Description": "sfsdf",
+"task1": {
+"Description": "test test test test test
+testestsetset",
 "done": false
 },
-"asdasd": {
-"Description": "asdas",
-"done": false
-},
-"asdsada213123": {
-"Description": "adadsasafsdf",
-"done": false
-},
-"e12323123111111111111111111": {
-"Description": "testtttttttttttttttttttttttttttttttttttttt",
+"tesk2": {
+"Description": "test test test test test test test test test test",
 "done": false
 }
 }

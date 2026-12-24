@@ -12,11 +12,19 @@ var ScoreCounter = 0
 
 @export var HighSessionSave: Resource 
 
+
+@export var motivation: RichTextLabel
+
 var Is_on_ToDo = false
 
 
+@export var Custom_Time_WARNING: RichTextLabel
+
 
 func _ready() -> void:
+	motivation.text = str(Global.Random_Motivation.pick_random())
+	#for i in Global.Random_Motivation:
+	#	motivation.text = str(Global.Random_Motivation.pick_random())
 	Highest_Session.text = str(HighSessionSave.Load())
 	LoadNewSessionScore()
 	
@@ -29,6 +37,7 @@ func _on_timer_timeout() -> void:
 	current_Session.text = str(ScoreCounter)
 	SaveNewSessionScore()
 	HighSessionSave.SaveSession(ScoreCounter)
+	motivation.text = str(Global.Random_Motivation.pick_random())
 	pass # Replace with function body.
 
 func _process(delta: float) -> void:
@@ -74,10 +83,6 @@ func _on_twenty_minutes_pressed() -> void:
 	pass # Replace with function body.
 
 
-func _on_custom_singal_done_pressed() -> void:
-#	Global.emit_signal("CreateCustomTime")
-	pass # Replace with function body.
-
 func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 	var Min_to_seconds = CustomTime_M * 60
 	if Min_to_seconds != 0 && CustomTime_S != 0:
@@ -90,6 +95,7 @@ func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 
 func _on_custom_time_pressed() -> void:
 	$Control/Customize_TimePanel.visible = true
+	Custom_Time_WARNING.visible = false
 	pass # Replace with function body.
 	
 	

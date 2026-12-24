@@ -2,12 +2,12 @@
 
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
-[ext_resource type="Resource" uid="uid://dlwvthmfijncw" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
+[ext_resource type="Resource" uid="uid://ypnrtpqbkt5k" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
-[ext_resource type="Resource" uid="uid://j7y2nf017j6k" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" uid="uid://b786fdong4kkf" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
@@ -28,20 +28,7 @@ bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3ffy"]
 bg_color = Color(0.02745098, 0.023529412, 0.023529412, 0.9372549)
 
-[sub_resource type="Environment" id="Environment_6jjay"]
-background_mode = 3
-background_energy_multiplier = 2.2
-glow_enabled = true
-glow_normalized = true
-glow_intensity = 3.27
-glow_strength = 1.05
-glow_bloom = 0.01
-glow_blend_mode = 0
-glow_hdr_threshold = 0.1
-glow_hdr_scale = 2.43
-glow_hdr_luminance_cap = 7.87
-
-[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session")]
+[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Custom_Time_WARNING")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,6 +39,8 @@ script = ExtResource("1_wicfy")
 current_Session = NodePath("Control/VBoxContainer/CurrentSessionRow/Current_Session_main_txt")
 Highest_Session = NodePath("Control/VBoxContainer/HighSessionRecord/HighScore_Session_main_txt")
 HighSessionSave = ExtResource("2_b3dy1")
+motivation = NodePath("Control/Smart_Quotes")
+Custom_Time_WARNING = NodePath("Control/Customize_TimePanel/CUSTOM_TIME_WARNING")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
 z_index = -6
@@ -82,9 +71,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 118.0
+offset_left = 120.0
 offset_top = -64.0
-offset_right = 118.0
+offset_right = 120.0
 offset_bottom = -64.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -123,9 +112,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -312.0
+offset_left = -313.0
 offset_top = -84.0
-offset_right = 312.0
+offset_right = 311.0
 offset_bottom = 84.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -212,8 +201,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "CustomTime"
 
-[node name="Customize_TimePanel" type="Panel" parent="Control" unique_id=874211416]
-visible = false
+[node name="Customize_TimePanel" type="Panel" parent="Control" unique_id=874211416 node_paths=PackedStringArray("Custom_Time_WARNING")]
+self_modulate = Color(1, 1, 1, 0.972549)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -221,13 +210,14 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -336.0
-offset_top = -188.0
+offset_top = -196.0
 offset_right = 336.0
-offset_bottom = 188.0
+offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
 script = ExtResource("4_go42g")
+Custom_Time_WARNING = NodePath("CUSTOM_TIME_WARNING")
 
 [node name="TopNav" type="VBoxContainer" parent="Control/Customize_TimePanel" unique_id=462634525]
 layout_mode = 1
@@ -239,6 +229,7 @@ offset_bottom = 24.0
 grow_horizontal = 0
 
 [node name="CloseCustomizePanel" type="Button" parent="Control/Customize_TimePanel/TopNav" unique_id=1417170254]
+z_index = 4
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -343,6 +334,30 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CUSTOM_TIME_WARNING" type="RichTextLabel" parent="Control/Customize_TimePanel" unique_id=1286478110]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -669.4147
+offset_top = 76.0
+offset_right = 1024.6307
+offset_bottom = 140.17111
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.24185795, 0.24185795)
+pivot_offset = Vector2(627.4502, 43.2724)
+size_flags_horizontal = 0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 77
+text = "please set values for both boxes!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="to-do nav" type="Button" parent="Control" unique_id=235405238]
 visible = false
 layout_mode = 0
@@ -358,9 +373,9 @@ text = "to-do"
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1341491162]
 z_index = -1
 layout_mode = 0
-offset_left = 408.0
+offset_left = 418.0
 offset_top = 184.0
-offset_right = 740.0
+offset_right = 750.0
 offset_bottom = 270.0
 
 [node name="CurrentSessionRow" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1715732749]
@@ -433,6 +448,30 @@ theme_override_font_sizes/normal_font_size = 47
 text = "0"
 scroll_active = false
 vertical_alignment = 1
+
+[node name="Smart_Quotes" type="RichTextLabel" parent="Control" unique_id=455382204]
+modulate = Color(1.2326523, 1.2326523, 1.2326523, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -432.0
+offset_top = -249.0
+offset_right = 456.0
+offset_bottom = -129.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.8352941, 0.6627451, 1)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 30
+text = "Deep motivational stuff"
+scroll_active = false
+horizontal_alignment = 1
 
 [node name="PomodoroTimer" type="Camera2D" parent="." unique_id=629160512]
 position = Vector2(576, 320)
@@ -627,9 +666,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "Mark as complete"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=316106059]
-environment = SubResource("Environment_6jjay")
-
 [connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Control/Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
@@ -637,7 +673,6 @@ environment = SubResource("Environment_6jjay")
 [connection signal="toggled" from="Control/Time_Selection_Section/VBoxContainer/PauseTime" to="." method="_on_pause_time_toggled"]
 [connection signal="pressed" from="Control/Time_Selection_Section/CustomTime" to="." method="_on_custom_time_pressed"]
 [connection signal="pressed" from="Control/Customize_TimePanel/TopNav/CloseCustomizePanel" to="Control/Customize_TimePanel" method="_on_close_customize_panel_pressed"]
-[connection signal="pressed" from="Control/Customize_TimePanel/BottomNav/Custom_Singal_Done" to="." method="_on_custom_singal_done_pressed"]
 [connection signal="pressed" from="Control/Customize_TimePanel/BottomNav/Custom_Singal_Done" to="Control/Customize_TimePanel" method="_on_custom_singal_done_pressed"]
 [connection signal="pressed" from="Control/to-do nav" to="." method="_on_todo_nav_pressed"]
 [connection signal="pressed" from="ToDo/to-do nav" to="." method="_on_todo_nav_pressed"]
