@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Session_Saver" format=3 uid="uid://ypnrtpqbkt5k"]
+[gd_resource type="Resource" script_class="Session_Saver" format=3 uid="uid://dc2xdoe5p1103"]
 
 [ext_resource type="Script" uid="uid://66gbb337uyo0" path="res://Resources/Resource_Scripts/SessionSaver.gd" id="1_0iwlm"]
 

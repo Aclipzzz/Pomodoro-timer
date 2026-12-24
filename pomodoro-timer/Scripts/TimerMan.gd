@@ -85,12 +85,8 @@ func _on_twenty_minutes_pressed() -> void:
 
 func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 	var Min_to_seconds = CustomTime_M * 60
-	if Min_to_seconds != 0 && CustomTime_S != 0:
-		var total_time = Min_to_seconds + CustomTime_S + 1
-		StartCountdown(total_time)
-	else:
-			var total_time = Min_to_seconds + CustomTime_S + 1
-			StartCountdown(total_time)
+	var total_time = Min_to_seconds + CustomTime_S +1
+	StartCountdown(total_time)
 
 
 func _on_custom_time_pressed() -> void:

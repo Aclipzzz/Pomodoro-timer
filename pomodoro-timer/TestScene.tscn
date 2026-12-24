@@ -2,7 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
-[ext_resource type="Resource" uid="uid://ypnrtpqbkt5k" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
+[ext_resource type="Resource" uid="uid://dc2xdoe5p1103" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
@@ -94,7 +94,7 @@ offset_transform_enabled = true
 alignment = 1
 
 [node name="Start Timer" type="Button" parent="Control/Start_Timer_Section" unique_id=1720086292]
-custom_minimum_size = Vector2(300, 60)
+custom_minimum_size = Vector2(850, 60)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_fonts/font = ExtResource("1_cguwc")
@@ -112,9 +112,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -313.0
+offset_left = -298.0
 offset_top = -84.0
-offset_right = 311.0
+offset_right = 326.0
 offset_bottom = 84.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -139,9 +139,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -546.75287
+offset_left = -554.75287
 offset_top = 173.5
-offset_right = 767.4663
+offset_right = 759.4663
 offset_bottom = 340.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -202,6 +202,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "CustomTime"
 
 [node name="Customize_TimePanel" type="Panel" parent="Control" unique_id=874211416 node_paths=PackedStringArray("Custom_Time_WARNING")]
+visible = false
 self_modulate = Color(1, 1, 1, 0.972549)
 layout_mode = 1
 anchors_preset = 8
@@ -373,9 +374,9 @@ text = "to-do"
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1341491162]
 z_index = -1
 layout_mode = 0
-offset_left = 418.0
+offset_left = 427.0
 offset_top = 184.0
-offset_right = 750.0
+offset_right = 759.0
 offset_bottom = 270.0
 
 [node name="CurrentSessionRow" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1715732749]
@@ -457,9 +458,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -432.0
+offset_left = -427.0
 offset_top = -249.0
-offset_right = 456.0
+offset_right = 449.0
 offset_bottom = -129.0
 grow_horizontal = 2
 grow_vertical = 2
