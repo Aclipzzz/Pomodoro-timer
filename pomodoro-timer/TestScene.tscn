@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
 [ext_resource type="Texture2D" uid="uid://b22usr8nbdcdk" path="res://icon.svg" id="2_wicfy"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
+[ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
+[ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
 bg_color = Color(0.02745098, 0.02745098, 0.02745098, 0.9411765)
@@ -14,7 +16,7 @@ bg_color = Color(0.29612803, 0.033162102, 0.033162102, 0.8039216)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
 bg_color = Color(0.15848185, 0.19748032, 0.16548467, 1)
 
-[node name="Control" type="Control" unique_id=1237673615]
+[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +24,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wicfy")
+current_Session = NodePath("Control/CenterContainer/VBoxContainer/CurrentSessionRow/Current_Session_main_txt")
+Highest_Session = NodePath("Control/HighSessionRecord/HighScore_Session_main_txt")
 
 [node name="Control" type="Control" parent="." unique_id=1078562128]
 layout_mode = 1
@@ -399,7 +403,7 @@ theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 38
 text = "|||"
 
-[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967]
+[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967 node_paths=PackedStringArray("Card_Placement", "Task_name")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.4027778
@@ -410,7 +414,28 @@ offset_right = -84.62634
 offset_bottom = -189.4018
 scale = Vector2(1.59387, 1.59387)
 theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
+script = ExtResource("5_sreuk")
+Card = ExtResource("6_tq6uv")
+Card_Placement = NodePath("UI_Nav")
+Task_name = NodePath("to-do adder/Task_Detail")
 metadata/_edit_use_anchors_ = true
+
+[node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
+custom_minimum_size = Vector2(209.895, 0)
+custom_maximum_size = Vector2(209.895, -1)
+clip_contents = true
+layout_mode = 0
+offset_left = 155.59612
+offset_top = -100.3846
+offset_right = 365.49112
+offset_bottom = -77.3846
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "tsijsiafjaskdfmaskfmaskdfmaskdfmasklfmaskfmasfasfdasfsghjtgj"
 
 [node name="UI_Nav" type="VBoxContainer" parent="ToDo/Todo" unique_id=1423729]
 layout_mode = 1
@@ -422,42 +447,41 @@ offset_top = 32.0
 offset_bottom = 288.0
 grow_horizontal = 0
 
-[node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
-custom_minimum_size = Vector2(209.895, 0)
-layout_mode = 0
-offset_left = 20.076843
-offset_top = -45.173073
-offset_right = 229.97185
-offset_bottom = -22.173073
-size_flags_horizontal = 4
-size_flags_vertical = 4
-offset_transform_enabled = true
-theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
-theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
-text = "live"
-
 [node name="to-do adder" type="VBoxContainer" parent="ToDo/Todo" unique_id=2100480266]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -168.0
-offset_top = 296.0
-offset_bottom = 376.0
+offset_left = -210.18036
+offset_top = 266.01917
+offset_right = -0.18035889
+offset_bottom = 374.01917
 grow_horizontal = 0
 
-[node name="TextEdit" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=1233317135]
-custom_minimum_size = Vector2(209.895, 49.825)
+[node name="Task_name" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=109179471]
+custom_minimum_size = Vector2(209.895, 27.49)
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-placeholder_text = "sdsdf"
+placeholder_text = "task title"
 
-[node name="Button" type="Button" parent="ToDo/Todo/to-do adder" unique_id=1123399363]
+[node name="Task_Detail" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=1233317135]
+custom_minimum_size = Vector2(208.57, 49.765)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+placeholder_text = "details"
+
+[node name="Create_ToDo_Button" type="Button" parent="ToDo/Todo/to-do adder" unique_id=1123399363]
 custom_minimum_size = Vector2(0, -7.57)
 layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Done"
+
+[node name="CloseCustomizePanel2" parent="ToDo/Todo" unique_id=1416990921 instance=ExtResource("6_tq6uv")]
+layout_mode = 0
+offset_left = -757.9037
+offset_top = 210.80765
+offset_right = -548.00867
+offset_bottom = 233.80765
 
 [connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
@@ -470,3 +494,4 @@ text = "Done"
 [connection signal="pressed" from="Control/Customize_TimePanel/BottomNav/Custom_Singal_Done" to="Control/Customize_TimePanel" method="_on_custom_singal_done_pressed"]
 [connection signal="pressed" from="Control/to-do nav" to="." method="_on_todo_nav_pressed"]
 [connection signal="pressed" from="ToDo/to-do nav" to="." method="_on_todo_nav_pressed"]
+[connection signal="pressed" from="ToDo/Todo/to-do adder/Create_ToDo_Button" to="ToDo/Todo" method="_on_create_to_do_button_pressed"]

@@ -1,0 +1,25 @@
+extends Panel
+
+
+#how it will work:
+#The user inputs and presses Done
+#The UI_Nav creates a new card.
+#The card is a child of UI_Nav
+
+@export var Card: PackedScene
+@export var Card_Placement: VBoxContainer
+@export var Task_name:TextEdit
+func _ready() -> void:
+	pass
+
+func _CreateCard():
+	var C_I = Card.instantiate()
+	C_I.text = Task_name.text
+	C_I.position = Card_Placement.position
+	Card_Placement.add_child(C_I)
+	print("wee")
+	print(C_I)
+
+func _on_create_to_do_button_pressed() -> void:
+	
+	_CreateCard()

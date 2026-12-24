@@ -7,8 +7,8 @@ var current_S: int
 var Has_started = false
 var Is_Paused: bool
 var ScoreCounter = 0
-@onready var current_Session = $Control/HighSessionRecord/HighScore_Session_main_txt.text
-@onready var Highest_Session = $Control/CenterContainer/VBoxContainer/CurrentSessionRow/Current_Session_main_txt.text
+@export var current_Session: RichTextLabel #= $Control/HighSessionRecord/HighScore_Session_main_txt.text
+@export var Highest_Session: RichTextLabel# = $Control/CenterContainer/VBoxContainer/CurrentSessionRow/Current_Session_main_txt.text
 
 var Is_on_ToDo = false
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 func _on_timer_timeout() -> void:
 	ScoreCounter += 1
 	print(ScoreCounter)
-	Highest_Session = str(ScoreCounter)
+	Highest_Session.text = str(ScoreCounter)
 	SaveNewSessionScore()
 	pass # Replace with function body.
 
@@ -91,17 +91,17 @@ func _on_custom_time_pressed() -> void:
 	
 func SaveNewSessionScore():
 	var score = SaveManager.load_score()
-	if int(current_Session) > score:
-		SaveManager.save_score(int(current_Session))
+	if int(current_Session.text) > score:
+		SaveManager.save_score(int(current_Session.text))
 	else:
 		print("Not yourhighest")
 	#print("score: " + str(score))
-	$Control/HighSessionRecord/HighScore_Session_main_txt.text = str(score)
+	current_Session.text = str(score)
 
 func LoadNewSessionScore():
 	var LoadScore = SaveManager.load_score()
 	#print("score: " + str(SaveManager.load_score()))
-	$Control/HighSessionRecord/HighScore_Session_main_txt.text = str(LoadScore)
+	current_Session.text = str(LoadScore)
 
 
 func _on_todo_nav_pressed() -> void:

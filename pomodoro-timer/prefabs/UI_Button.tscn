@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bcbgnskf0aeq5"]
+
+[ext_resource type="Script" uid="uid://r808ky4q7rca" path="res://Scripts/TODOTask_UI_button.gd" id="1_7w3yy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
+bg_color = Color(0.29612803, 0.033162102, 0.033162102, 0.8039216)
+
+[node name="CloseCustomizePanel" type="Button" unique_id=1416990921 node_paths=PackedStringArray("LabelPan")]
+custom_minimum_size = Vector2(209.895, 0)
+custom_maximum_size = Vector2(209.895, -1)
+offset_left = -104.0
+offset_top = -16.0
+offset_right = 105.89502
+offset_bottom = 7.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "live"
+script = ExtResource("1_7w3yy")
+LabelPan = NodePath("Panel")
+
+[node name="Panel" type="Panel" parent="." unique_id=322033762]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -271.0525
+offset_top = -227.5
+offset_right = 271.0525
+offset_bottom = 227.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Panel" unique_id=97725679]
+layout_mode = 0
+offset_left = -1.8950195
+offset_top = 8.0
+offset_right = 540.20996
+offset_bottom = 40.0
+text = "TaskDetails"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=293407918]
+layout_mode = 0
+offset_top = 56.0
+offset_right = 542.105
+offset_bottom = 288.0
+text = "taskDetails
+Balalalalal"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
