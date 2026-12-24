@@ -1,28 +1,28 @@
-[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://cfvspagtd0uxm"]
+[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://c3ia3awshbv0o"]
 
 [ext_resource type="Script" uid="uid://d22opkvcvxspk" path="res://Resources/Resource_Scripts/Task_Info.gd" id="1_e3ffy"]
 
 [resource]
 script = ExtResource("1_e3ffy")
 tasks = {
-"fsfs": {
-"Description": "sdfsd",
+"12321": {
+"Description": "sdasd",
 "done": false
 },
-"fsfs12121": {
-"Description": "sdfsd343434",
+"231234152376": {
+"Description": "sfsdf",
 "done": false
 },
-"tas": {
-"Description": "sfasdf",
+"asdasd": {
+"Description": "asdas",
 "done": false
 },
-"yhrt": {
-"Description": "erf",
+"asdsada213123": {
+"Description": "adadsasafsdf",
 "done": false
 },
-"yhrtsdf": {
-"Description": "erf2323123",
+"e12323123111111111111111111": {
+"Description": "testtttttttttttttttttttttttttttttttttttttt",
 "done": false
 }
 }

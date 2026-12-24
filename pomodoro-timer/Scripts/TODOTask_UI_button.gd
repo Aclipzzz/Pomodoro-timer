@@ -16,8 +16,8 @@ func _ready() -> void:
 
 func _TaskMarkedDown(completed_title: String):
 	print(completed_title)
-	if completed_title == text:
-		print("getting slimed: ", text)
+	if completed_title == Rich_Text.text:
+		print("getting slimed: ", Rich_Text.text)
 		queue_free()
 	pass
 

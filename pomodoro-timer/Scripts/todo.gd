@@ -37,6 +37,8 @@ func _CreateCard():
 	TaskSave._Add_task(Task_name.text, Task_Detail.text)
 	Card_Placement.add_child(C_I)
 	print("wee")
+	Task_name.clear()
+	Task_Detail.clear()
 	#print(C_I)
 
 
