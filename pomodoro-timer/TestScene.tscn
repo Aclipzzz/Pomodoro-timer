@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
+[ext_resource type="Resource" uid="uid://yuxh4whrjkjl" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
 bg_color = Color(0.02745098, 0.02745098, 0.02745098, 0.9411765)
@@ -419,6 +420,7 @@ Card = ExtResource("6_tq6uv")
 Card_Placement = NodePath("UI_Nav")
 Task_name = NodePath("to-do adder/Task_name")
 Task_Detail = NodePath("to-do adder/Task_Detail")
+TaskSave = ExtResource("7_12c36")
 metadata/_edit_use_anchors_ = true
 
 [node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
@@ -510,23 +512,30 @@ offset_bottom = 288.0
 text = "taskDetails
 Balalalalal"
 
-[node name="ok" type="Button" parent="ToDo/Panel" unique_id=2131030500]
-custom_minimum_size = Vector2(0, -7.57)
-layout_mode = 0
-offset_left = 72.0
-offset_top = 416.0
-offset_right = 200.0
-offset_bottom = 440.0
+[node name="HBoxContainer" type="HBoxContainer" parent="ToDo/Panel" unique_id=532107735]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -271.0525
+offset_top = -31.0
+offset_right = 272.9475
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="ClosePanel" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=2131030500]
+custom_minimum_size = Vector2(63.155, -7.57)
+layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "Done"
 
-[node name="ok2" type="Button" parent="ToDo/Panel" unique_id=2013327076]
+[node name="TaskComplete" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=2013327076]
 custom_minimum_size = Vector2(0, -7.57)
-layout_mode = 0
-offset_left = 256.0
-offset_top = 416.0
-offset_right = 384.0
-offset_bottom = 440.0
+layout_mode = 2
 theme_override_font_sizes/font_size = 10
 text = "TaskComplete"
 

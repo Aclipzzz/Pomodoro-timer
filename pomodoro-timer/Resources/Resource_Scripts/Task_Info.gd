@@ -1,0 +1,24 @@
+extends Resource
+class_name Task_Info
+@export var wee: String
+
+const SAVE_PATH = "res://Resources/TaskINFO.tres"
+@export var tasks = {
+ #"title": {"Description": "bla bla bla bla", "done":false}
+}
+
+
+func _Add_task(title: String, Description: String) -> void:
+	if title.strip_edges() == "":
+		return
+	
+	tasks[title] = {
+		"Description": Description,
+		"done": false
+	}
+	SaveTask()
+	pass
+
+func SaveTask():
+	ResourceSaver.save(self, SAVE_PATH)
+	print("Saved!")
