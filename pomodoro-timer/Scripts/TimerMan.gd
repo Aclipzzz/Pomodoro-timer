@@ -22,6 +22,9 @@ var Is_on_ToDo = false
 
 @export var Custom_Time_WARNING: RichTextLabel
 
+@export var Under_five_Sec_Remaining:AudioStreamPlayer
+@export var Timer_Over:AudioStreamPlayer
+@export var has_Played:bool
 
 func _ready() -> void:
 	motivation.text = str(Global.Random_Motivation.pick_random())
@@ -50,6 +53,16 @@ func _process(delta: float) -> void:
 		Current_Time.text = "%02d:%02d" % [current_M,current_S]
 		current_M = int(Counter.time_left / 60)
 		current_S = int(Counter.time_left - current_M * 60)
+		if Counter.time_left <= 5 && has_Played == false:
+			if Counter.time_left <= 1 && has_Played == false:
+				has_Played = true
+				Timer_Over.play()
+				return
+			if not Under_five_Sec_Remaining.playing:
+				Under_five_Sec_Remaining.play()
+
+			#Under_five_Sec_Remaining.play()
+	
 
 
 
@@ -89,6 +102,7 @@ func _CustomTime(CustomTime_M: int, CustomTime_S:int):
 	var Min_to_seconds = CustomTime_M * 60
 	var total_time = Min_to_seconds + CustomTime_S +1
 	StartCountdown(total_time)
+	has_Played = false
 
 
 func _on_custom_time_pressed() -> void:

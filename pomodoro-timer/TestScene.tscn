@@ -2,13 +2,15 @@
 
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
-[ext_resource type="Resource" uid="uid://bgudmb564b3h6" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
+[ext_resource type="Resource" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
 [ext_resource type="Resource" uid="uid://cocc4hy7mvdqu" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
+[ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_rxm5d"]
+[ext_resource type="AudioStream" uid="uid://cdtxtbxddw460" path="res://Audio/RINGING.mp3" id="11_7tcvf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
 bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
@@ -28,7 +30,7 @@ bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3ffy"]
 bg_color = Color(0.02745098, 0.023529412, 0.023529412, 0.9372549)
 
-[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Current_Time", "Custom_Time_WARNING")]
+[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Current_Time", "Custom_Time_WARNING", "Under_five_Sec_Remaining", "Timer_Over")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,6 +44,8 @@ HighSessionSave = ExtResource("2_b3dy1")
 motivation = NodePath("Control/Smart_Quotes")
 Current_Time = NodePath("Control/Current_Time")
 Custom_Time_WARNING = NodePath("Control/Customize_TimePanel/CUSTOM_TIME_WARNING")
+Under_five_Sec_Remaining = NodePath("under5Sec")
+Timer_Over = NodePath("TimesUP")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
 z_index = -6
@@ -484,13 +488,6 @@ position = Vector2(576, 320)
 offset = Vector2(0, 4.375)
 zoom = Vector2(1.002, 1.002)
 
-[node name="To-Do" type="Camera2D" parent="." unique_id=1211842670]
-visible = false
-position = Vector2(1728, 320)
-offset = Vector2(0, 4.375)
-enabled = false
-zoom = Vector2(1.002, 1.002)
-
 [node name="ToDo" type="Control" parent="." unique_id=1848896849]
 layout_mode = 1
 anchors_preset = 15
@@ -686,6 +683,15 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "Mark as complete"
+
+[node name="Last5SecCountdown" type="AudioStreamPlayer2D" parent="." unique_id=403752456]
+stream = ExtResource("10_rxm5d")
+
+[node name="under5Sec" type="AudioStreamPlayer" parent="." unique_id=985420888]
+stream = ExtResource("10_rxm5d")
+
+[node name="TimesUP" type="AudioStreamPlayer" parent="." unique_id=276690718]
+stream = ExtResource("11_7tcvf")
 
 [connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]

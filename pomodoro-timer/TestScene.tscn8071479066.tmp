@@ -1,0 +1,703 @@
+[gd_scene format=3 uid="uid://chxaowy01v1vk"]
+
+[ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
+[ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
+[ext_resource type="Resource" uid="uid://d0e15jf66pef1" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
+[ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
+[ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
+[ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
+[ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
+[ext_resource type="Resource" uid="uid://cocc4hy7mvdqu" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
+[ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_rxm5d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
+bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b3dy1"]
+bg_color = Color(0.08112684, 0.090628624, 0.105409205, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rxm5d"]
+bg_color = Color(0.16193217, 0.18613598, 0.22378641, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
+bg_color = Color(0.10980392, 0.12941177, 0.1764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
+bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3ffy"]
+bg_color = Color(0.02745098, 0.023529412, 0.023529412, 0.9372549)
+
+[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Current_Time", "Custom_Time_WARNING", "Under_five_Sec_Remaining")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wicfy")
+current_Session = NodePath("Control/VBoxContainer/CurrentSessionRow/Current_Session_main_txt")
+Highest_Session = NodePath("Control/VBoxContainer/HighSessionRecord/HighScore_Session_main_txt")
+HighSessionSave = ExtResource("2_b3dy1")
+motivation = NodePath("Control/Smart_Quotes")
+Current_Time = NodePath("Control/Current_Time")
+Custom_Time_WARNING = NodePath("Control/Customize_TimePanel/CUSTOM_TIME_WARNING")
+Under_five_Sec_Remaining = NodePath("AudioStreamPlayer")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
+z_index = -6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.07450981, 0.09411765, 0.12941177, 1)
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect" unique_id=1272120532]
+visible = false
+z_index = -6
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 1152.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4281715, 0.50682324, 0.6566422, 1)
+
+[node name="Control" type="Control" parent="." unique_id=1078562128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 120.0
+offset_top = -64.0
+offset_right = 120.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Start_Timer_Section" type="HBoxContainer" parent="Control" unique_id=1460837641]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 146.0
+offset_top = -11.0
+offset_right = -126.0
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+alignment = 1
+
+[node name="Start Timer" type="Button" parent="Control/Start_Timer_Section" unique_id=1720086292]
+custom_minimum_size = Vector2(850, 60)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
+text = "Open menu"
+
+[node name="Current_Time" type="RichTextLabel" parent="Control" unique_id=472113430]
+modulate = Color(1.2326523, 1.2326523, 1.2326523, 1)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 80.0
+offset_top = -68.0
+offset_right = -40.0
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_colors/default_color = Color(1, 0.8352941, 0.6627451, 1)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 116
+theme_override_font_sizes/bold_font_size = 30
+text = "Timer
+"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="Control" unique_id=1507040668]
+one_shot = true
+
+[node name="Time_Selection_Section" type="HBoxContainer" parent="Control" unique_id=2111580100]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -554.75287
+offset_top = 173.5
+offset_right = 759.4663
+offset_bottom = 340.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6756865, 0.6756865)
+pivot_offset = Vector2(360, 50)
+offset_transform_enabled = true
+theme_override_constants/separation = 17
+alignment = 1
+
+[node name="10 Minutes" type="Button" parent="Control/Time_Selection_Section" unique_id=1445035025]
+custom_minimum_size = Vector2(400, 70)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rxm5d")
+text = "10 Minutes"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/Time_Selection_Section" unique_id=1960925354]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="20 minutes" type="Button" parent="Control/Time_Selection_Section/VBoxContainer" unique_id=1978461226]
+custom_minimum_size = Vector2(400, 70)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
+text = "20 Minutes"
+icon_alignment = 1
+
+[node name="PauseTime" type="Button" parent="Control/Time_Selection_Section/VBoxContainer" unique_id=1490863857]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
+toggle_mode = true
+text = "Pause"
+
+[node name="CustomTime" type="Button" parent="Control/Time_Selection_Section" unique_id=173806949]
+custom_minimum_size = Vector2(400, 70)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
+text = "CustomTime"
+
+[node name="Customize_TimePanel" type="Panel" parent="Control" unique_id=874211416 node_paths=PackedStringArray("Custom_Time_WARNING")]
+visible = false
+self_modulate = Color(1, 1, 1, 0.972549)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -336.0
+offset_top = -196.0
+offset_right = 336.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
+script = ExtResource("4_go42g")
+Custom_Time_WARNING = NodePath("CUSTOM_TIME_WARNING")
+
+[node name="TopNav" type="VBoxContainer" parent="Control/Customize_TimePanel" unique_id=462634525]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -27.0
+offset_bottom = 24.0
+grow_horizontal = 0
+
+[node name="CloseCustomizePanel" type="Button" parent="Control/Customize_TimePanel/TopNav" unique_id=1417170254]
+z_index = 4
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "  X  "
+
+[node name="BottomNav" type="HBoxContainer" parent="Control/Customize_TimePanel" unique_id=329987642]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_constants/separation = 52
+alignment = 1
+
+[node name="Custom_Singal_Done" type="Button" parent="Control/Customize_TimePanel/BottomNav" unique_id=1093175213]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
+text = "Done"
+
+[node name="Time_Selector_Text" type="HBoxContainer" parent="Control/Customize_TimePanel" unique_id=685101385]
+custom_minimum_size = Vector2(100, 4.045)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -28.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/separation = -14
+alignment = 1
+
+[node name="minute_time_edit" type="TextEdit" parent="Control/Customize_TimePanel/Time_Selector_Text" unique_id=629573080]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 45
+placeholder_text = "Minutes"
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+
+[node name="Current_Time" type="RichTextLabel" parent="Control/Customize_TimePanel/Time_Selector_Text" unique_id=1162409994]
+custom_minimum_size = Vector2(65.235, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(3.645, -8.985)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 63
+theme_override_font_sizes/bold_font_size = 4
+text = ":"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Second_time_edit" type="TextEdit" parent="Control/Customize_TimePanel/Time_Selector_Text" unique_id=322222150]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 40
+placeholder_text = "Seconds"
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+
+[node name="Current_Time" type="RichTextLabel" parent="Control/Customize_TimePanel" unique_id=1396460565]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -104.50131
+offset_top = -172.0
+offset_right = 313.61646
+offset_bottom = -23.604218
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49866644, 0.49866644)
+size_flags_horizontal = 0
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 77
+text = "Set time"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CUSTOM_TIME_WARNING" type="RichTextLabel" parent="Control/Customize_TimePanel" unique_id=1286478110]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -669.4147
+offset_top = 76.0
+offset_right = 1024.6307
+offset_bottom = 140.17111
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.24185795, 0.24185795)
+pivot_offset = Vector2(627.4502, 43.2724)
+size_flags_horizontal = 0
+theme_override_colors/default_color = Color(1, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 77
+text = "please set values for both boxes!"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="to-do nav" type="Button" parent="Control" unique_id=235405238]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 584.0
+offset_right = 130.0
+offset_bottom = 638.0
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+text = "to-do"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1341491162]
+z_index = -1
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 200.0
+offset_top = -132.0
+offset_right = -64.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="CurrentSessionRow" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1715732749]
+custom_minimum_size = Vector2(476.98, 0)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(10.86, 0)
+offset_transform_scale = Vector2(1.435, 1.435)
+alignment = 1
+
+[node name="Current_Session_txt" type="RichTextLabel" parent="Control/VBoxContainer/CurrentSessionRow" unique_id=1359914231]
+custom_minimum_size = Vector2(190.15, 19.745)
+clip_contents = false
+layout_mode = 2
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 19
+text = "Current session:"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Current_Session_main_txt" type="RichTextLabel" parent="Control/VBoxContainer/CurrentSessionRow" unique_id=182665979]
+custom_minimum_size = Vector2(81.64, 0)
+clip_contents = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-7.885, -2.555)
+offset_transform_scale = Vector2(0.71, 0.71)
+offset_transform_pivot = Vector2(-58.19, 2.505)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 26
+text = "0"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="HighSessionRecord" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1329203004]
+custom_minimum_size = Vector2(476, 0)
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -15.165)
+offset_transform_scale = Vector2(0.755, 0.755)
+theme_override_constants/separation = 43
+
+[node name="HighScore_Session_txt" type="RichTextLabel" parent="Control/VBoxContainer/HighSessionRecord" unique_id=270254216]
+custom_minimum_size = Vector2(248.635, 40.45)
+clip_contents = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 47
+text = "Highest Session:"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="HighScore_Session_main_txt" type="RichTextLabel" parent="Control/VBoxContainer/HighSessionRecord" unique_id=1268446914]
+custom_minimum_size = Vector2(81.64, 0)
+clip_contents = false
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(1.54, 5.57)
+offset_transform_pivot = Vector2(-58.19, 2.505)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 35
+text = "0"
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Smart_Quotes" type="RichTextLabel" parent="Control" unique_id=455382204]
+modulate = Color(1.2326523, 1.2326523, 1.2326523, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 160.0
+offset_top = 74.0
+offset_right = -160.0
+offset_bottom = 154.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.8352941, 0.6627451, 1)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 19
+theme_override_font_sizes/bold_font_size = 30
+text = "Deep motivational stuff"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="PomodoroTimer" type="Camera2D" parent="." unique_id=629160512]
+position = Vector2(576, 320)
+offset = Vector2(0, 4.375)
+zoom = Vector2(1.002, 1.002)
+
+[node name="ToDo" type="Control" parent="." unique_id=1848896849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 1152.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="to-do nav" type="Button" parent="ToDo" unique_id=1340513601]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 584.0
+offset_right = 88.0
+offset_bottom = 638.0
+scale = Vector2(0.5599992, 1)
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 38
+text = "|||"
+
+[node name="Todo" type="Panel" parent="ToDo" unique_id=1000507967 node_paths=PackedStringArray("Card_Placement", "Task_name", "Task_Detail", "TitleText", "Task_Detail_Panel")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -1.0
+anchor_right = -0.7827596
+anchor_bottom = 0.91969043
+offset_right = -84.62634
+offset_bottom = -189.4018
+scale = Vector2(1.59387, 1.59387)
+theme_override_styles/panel = SubResource("StyleBoxFlat_go42g")
+script = ExtResource("5_sreuk")
+Card = ExtResource("6_tq6uv")
+Card_Placement = NodePath("UI_Nav")
+Task_name = NodePath("to-do adder/Task_name")
+Task_Detail = NodePath("to-do adder/Task_Detail")
+TaskSave = ExtResource("7_12c36")
+TitleText = NodePath("../Panel/TODO_Text_TITLE")
+Task_Detail_Panel = NodePath("../Panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Current_Session_txt" type="RichTextLabel" parent="ToDo/Todo" unique_id=1639429452]
+custom_minimum_size = Vector2(131.575, 19.745)
+clip_contents = false
+layout_mode = 0
+offset_left = 1.2548075
+offset_top = 2.509615
+offset_right = 165.63458
+offset_bottom = 22.586535
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 9
+text = "Your current TO-DO list task!"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
+custom_minimum_size = Vector2(211.615, 0)
+custom_maximum_size = Vector2(160.185, -1)
+clip_contents = true
+layout_mode = 0
+offset_left = 70.26922
+offset_top = -45.173073
+offset_right = 230.45422
+offset_bottom = -22.173073
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+
+[node name="TaskDetailTween" parent="ToDo/Todo/CloseCustomizePanel" unique_id=1321173610 instance=ExtResource("7_5uqhi")]
+
+[node name="UI_Nav" type="VBoxContainer" parent="ToDo/Todo" unique_id=1423729]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -165.63458
+offset_top = 20.07692
+offset_bottom = 291.74274
+grow_horizontal = 0
+
+[node name="to-do adder" type="VBoxContainer" parent="ToDo/Todo" unique_id=2100480266]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -161.87016
+offset_top = 277.31244
+offset_right = -4.838852
+offset_bottom = 385.31244
+grow_horizontal = 0
+
+[node name="Task_name" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=109179471]
+custom_minimum_size = Vector2(58.08, 37.495)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 13
+placeholder_text = "task title"
+
+[node name="Task_Detail" type="TextEdit" parent="ToDo/Todo/to-do adder" unique_id=1233317135]
+custom_minimum_size = Vector2(58.08, 49.765)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 13
+placeholder_text = "Write your details here!"
+wrap_mode = 1
+
+[node name="Create_ToDo_Button" type="Button" parent="ToDo/Todo/to-do adder" unique_id=1123399363]
+custom_minimum_size = Vector2(58.08, -7.57)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cguwc")
+theme_override_font_sizes/font_size = 15
+text = "Add Task"
+
+[node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel", "taskTitle"]]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1464.0
+offset_top = -324.0
+offset_right = -1048.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e3ffy")
+script = ExtResource("8_5uqhi")
+
+[node name="TODO_Text_TITLE" type="RichTextLabel" parent="ToDo/Panel" unique_id=1206990604]
+modulate = Color(0.9019608, 0.92941177, 0.9529412, 1)
+layout_mode = 0
+offset_left = 6.1049805
+offset_top = 5.0
+offset_right = 392.0
+offset_bottom = 56.0
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 28
+text = "TaskDetails"
+
+[node name="TODO_Text_Explain" type="RichTextLabel" parent="ToDo/Panel" unique_id=58666380]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 392.0
+offset_bottom = 576.0
+text = "placeholder-text"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ToDo/Panel" unique_id=532107735]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -197.05249
+offset_top = -64.0
+offset_right = 198.94751
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Closemenu" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=412814822]
+custom_minimum_size = Vector2(34.455, 36.115)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "X"
+
+[node name="MarkAsCompleteTask" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=1161138888]
+custom_minimum_size = Vector2(171.525, 35.935)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "Mark as complete"
+
+[node name="Last5SecCountdown" type="AudioStreamPlayer2D" parent="." unique_id=403752456]
+stream = ExtResource("10_rxm5d")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=985420888]
+stream = ExtResource("10_rxm5d")
+
+[connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
+[connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Control/Time_Selection_Section/10 Minutes" to="." method="_on_ten_minutes_pressed"]
+[connection signal="pressed" from="Control/Time_Selection_Section/VBoxContainer/20 minutes" to="." method="_on_twenty_minutes_pressed"]
+[connection signal="toggled" from="Control/Time_Selection_Section/VBoxContainer/PauseTime" to="." method="_on_pause_time_toggled"]
+[connection signal="pressed" from="Control/Time_Selection_Section/CustomTime" to="." method="_on_custom_time_pressed"]
+[connection signal="pressed" from="Control/Customize_TimePanel/TopNav/CloseCustomizePanel" to="Control/Customize_TimePanel" method="_on_close_customize_panel_pressed"]
+[connection signal="pressed" from="Control/Customize_TimePanel/BottomNav/Custom_Singal_Done" to="Control/Customize_TimePanel" method="_on_custom_singal_done_pressed"]
+[connection signal="pressed" from="Control/to-do nav" to="." method="_on_todo_nav_pressed"]
+[connection signal="pressed" from="ToDo/to-do nav" to="." method="_on_todo_nav_pressed"]
+[connection signal="pressed" from="ToDo/Todo/to-do adder/Create_ToDo_Button" to="ToDo/Todo" method="_on_create_to_do_button_pressed"]
+[connection signal="pressed" from="ToDo/Panel/HBoxContainer/Closemenu" to="ToDo/Panel" method="_on_closemenu_pressed"]
+[connection signal="pressed" from="ToDo/Panel/HBoxContainer/MarkAsCompleteTask" to="ToDo/Todo" method="_on_mark_as_complete_task_pressed"]
