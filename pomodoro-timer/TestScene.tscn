@@ -2,11 +2,12 @@
 
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
+[ext_resource type="Resource" uid="uid://dlwvthmfijncw" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
-[ext_resource type="Resource" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" uid="uid://j7y2nf017j6k" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
@@ -23,9 +24,6 @@ bg_color = Color(0.10980392, 0.12941177, 0.1764706, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gaq5w"]
 bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jjay"]
-bg_color = Color(0.15848185, 0.19748032, 0.16548467, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3ffy"]
 bg_color = Color(0.02745098, 0.023529412, 0.023529412, 0.9372549)
@@ -53,6 +51,7 @@ grow_vertical = 2
 script = ExtResource("1_wicfy")
 current_Session = NodePath("Control/VBoxContainer/CurrentSessionRow/Current_Session_main_txt")
 Highest_Session = NodePath("Control/VBoxContainer/HighSessionRecord/HighScore_Session_main_txt")
+HighSessionSave = ExtResource("2_b3dy1")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
 z_index = -6
@@ -254,7 +253,7 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -58.0
+offset_top = -56.0
 offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -270,7 +269,9 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleBoxFlat_6jjay")
+theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "Done"
 
 [node name="Time_Selector_Text" type="HBoxContainer" parent="Control/Customize_TimePanel" unique_id=685101385]
@@ -328,9 +329,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -104.50131
-offset_top = -91.99999
+offset_top = -172.0
 offset_right = 313.61646
-offset_bottom = 56.395782
+offset_bottom = -23.604218
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.49866644, 0.49866644)
@@ -429,7 +430,7 @@ offset_transform_scale = Vector2(0.525, 0.525)
 offset_transform_pivot = Vector2(-58.19, 2.505)
 theme_override_fonts/normal_font = ExtResource("1_cguwc")
 theme_override_font_sizes/normal_font_size = 47
-text = "12"
+text = "0"
 scroll_active = false
 vertical_alignment = 1
 
@@ -548,9 +549,10 @@ custom_minimum_size = Vector2(58.08, -7.57)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_cguwc")
 theme_override_font_sizes/font_size = 15
-text = "Done"
+text = "Add Task"
 
 [node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel", "taskTitle"]]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

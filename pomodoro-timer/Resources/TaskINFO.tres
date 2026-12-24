@@ -1,10 +1,14 @@
-[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://c3ia3awshbv0o"]
+[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://j7y2nf017j6k"]
 
 [ext_resource type="Script" uid="uid://d22opkvcvxspk" path="res://Resources/Resource_Scripts/Task_Info.gd" id="1_e3ffy"]
 
 [resource]
 script = ExtResource("1_e3ffy")
 tasks = {
+"12313": {
+"Description": "wee 1234",
+"done": false
+},
 "12321": {
 "Description": "sdasd",
 "done": false

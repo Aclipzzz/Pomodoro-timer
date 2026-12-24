@@ -36,14 +36,14 @@ func _CreateCard():
 	C_I.position = Card_Placement.position
 	TaskSave._Add_task(Task_name.text, Task_Detail.text)
 	Card_Placement.add_child(C_I)
-	print("wee")
+	#print("wee")
 	Task_name.clear()
 	Task_Detail.clear()
 	#print(C_I)
 
 
 func _CreateDICTCard(Var_title: String, Var_Description: String):
-	print("making cards!" + Var_title + " " + Var_Description)
+	#print("making cards!" + Var_title + " " + Var_Description)
 	var C_I = Card.instantiate()
 	C_I.TitleText = Var_title
 	C_I.SubText = Var_Description
@@ -64,7 +64,7 @@ func _on_create_to_do_button_pressed() -> void:
 
 
 func _on_mark_as_complete_task_pressed() -> void:
-	print(Task_name.text)
+	#print(Task_name.text)
 	Global.MarkComplete.emit(TitleText.text)
 	TaskSave._Remove_Task(TitleText.text)
 	Task_Detail_Panel.visible = false

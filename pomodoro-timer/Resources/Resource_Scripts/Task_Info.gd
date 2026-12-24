@@ -1,6 +1,6 @@
 extends Resource
 class_name Task_Info
-@export var wee: String
+
 
 const SAVE_PATH = "res://Resources/TaskINFO.tres"
 @export var tasks = {
