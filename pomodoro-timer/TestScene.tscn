@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
-[ext_resource type="Resource" uid="uid://4kfmo0l0x68h" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
