@@ -15,6 +15,8 @@ var ScoreCounter = 0
 
 @export var motivation: RichTextLabel
 
+@export var Current_Time: RichTextLabel
+
 var Is_on_ToDo = false
 
 
@@ -42,10 +44,10 @@ func _on_timer_timeout() -> void:
 
 func _process(delta: float) -> void:
 	if Has_started == false:
-		$Control/Current_Time.text = "%02d:%02d" % [current_M,current_S]
+		Current_Time.text = "%02d:%02d" % [current_M,current_S]
 	else:
-		$Control/Current_Time.visible = true
-		$Control/Current_Time.text = "%02d:%02d" % [current_M,current_S]
+		Current_Time.visible = true
+		Current_Time.text = "%02d:%02d" % [current_M,current_S]
 		current_M = int(Counter.time_left / 60)
 		current_S = int(Counter.time_left - current_M * 60)
 

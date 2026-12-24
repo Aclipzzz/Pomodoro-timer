@@ -2,12 +2,12 @@
 
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_cguwc"]
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_wicfy"]
-[ext_resource type="Resource" uid="uid://dc2xdoe5p1103" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
+[ext_resource type="Resource" uid="uid://bgudmb564b3h6" path="res://Resources/SessionSaver.tres" id="2_b3dy1"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
-[ext_resource type="Resource" uid="uid://b786fdong4kkf" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
@@ -28,7 +28,7 @@ bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3ffy"]
 bg_color = Color(0.02745098, 0.023529412, 0.023529412, 0.9372549)
 
-[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Custom_Time_WARNING")]
+[node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Current_Time", "Custom_Time_WARNING")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,6 +40,7 @@ current_Session = NodePath("Control/VBoxContainer/CurrentSessionRow/Current_Sess
 Highest_Session = NodePath("Control/VBoxContainer/HighSessionRecord/HighScore_Session_main_txt")
 HighSessionSave = ExtResource("2_b3dy1")
 motivation = NodePath("Control/Smart_Quotes")
+Current_Time = NodePath("Control/Current_Time")
 Custom_Time_WARNING = NodePath("Control/Customize_TimePanel/CUSTOM_TIME_WARNING")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=615393835]
@@ -107,15 +108,14 @@ text = "Open menu"
 [node name="Current_Time" type="RichTextLabel" parent="Control" unique_id=472113430]
 modulate = Color(1.2326523, 1.2326523, 1.2326523, 1)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+anchors_preset = 14
 anchor_top = 0.5
-anchor_right = 0.5
+anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -298.0
-offset_top = -84.0
-offset_right = 326.0
-offset_bottom = 84.0
+offset_left = 80.0
+offset_top = -68.0
+offset_right = -40.0
+offset_bottom = 68.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 0
@@ -373,48 +373,57 @@ text = "to-do"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1341491162]
 z_index = -1
-layout_mode = 0
-offset_left = 427.0
-offset_top = 184.0
-offset_right = 759.0
-offset_bottom = 270.0
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 200.0
+offset_top = -132.0
+offset_right = -64.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
 
 [node name="CurrentSessionRow" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1715732749]
+custom_minimum_size = Vector2(476.98, 0)
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(10.86, 0)
+offset_transform_scale = Vector2(1.435, 1.435)
 alignment = 1
 
 [node name="Current_Session_txt" type="RichTextLabel" parent="Control/VBoxContainer/CurrentSessionRow" unique_id=1359914231]
-custom_minimum_size = Vector2(248.635, 40.45)
+custom_minimum_size = Vector2(190.15, 19.745)
 clip_contents = false
 layout_mode = 2
-offset_transform_enabled = true
 offset_transform_scale = Vector2(0.525, 0.525)
 theme_override_fonts/normal_font = ExtResource("1_cguwc")
-theme_override_font_sizes/normal_font_size = 47
+theme_override_font_sizes/normal_font_size = 19
 text = "Current session:"
 scroll_active = false
 autowrap_mode = 0
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Current_Session_main_txt" type="RichTextLabel" parent="Control/VBoxContainer/CurrentSessionRow" unique_id=1987442529]
-custom_minimum_size = Vector2(58.535, 0)
-custom_maximum_size = Vector2(1000, -1)
+[node name="Current_Session_main_txt" type="RichTextLabel" parent="Control/VBoxContainer/CurrentSessionRow" unique_id=182665979]
+custom_minimum_size = Vector2(81.64, 0)
 clip_contents = false
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(-20.645, 1.06)
-offset_transform_scale = Vector2(0.698, 0.698)
+offset_transform_position = Vector2(-7.885, -2.555)
+offset_transform_scale = Vector2(0.71, 0.71)
+offset_transform_pivot = Vector2(-58.19, 2.505)
 theme_override_fonts/normal_font = ExtResource("1_cguwc")
-theme_override_font_sizes/normal_font_size = 47
+theme_override_font_sizes/normal_font_size = 26
 text = "0"
 scroll_active = false
 vertical_alignment = 1
 
 [node name="HighSessionRecord" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1329203004]
+custom_minimum_size = Vector2(476, 0)
 propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 4
@@ -422,6 +431,7 @@ size_flags_vertical = 4
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -15.165)
 offset_transform_scale = Vector2(0.755, 0.755)
+theme_override_constants/separation = 43
 
 [node name="HighScore_Session_txt" type="RichTextLabel" parent="Control/VBoxContainer/HighSessionRecord" unique_id=270254216]
 custom_minimum_size = Vector2(248.635, 40.45)
@@ -434,18 +444,17 @@ theme_override_font_sizes/normal_font_size = 47
 text = "Highest Session:"
 scroll_active = false
 autowrap_mode = 0
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HighScore_Session_main_txt" type="RichTextLabel" parent="Control/VBoxContainer/HighSessionRecord" unique_id=1268446914]
-custom_minimum_size = Vector2(78.74, 0)
+custom_minimum_size = Vector2(81.64, 0)
 clip_contents = false
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_scale = Vector2(0.525, 0.525)
+offset_transform_position = Vector2(1.54, 5.57)
 offset_transform_pivot = Vector2(-58.19, 2.505)
 theme_override_fonts/normal_font = ExtResource("1_cguwc")
-theme_override_font_sizes/normal_font_size = 47
+theme_override_font_sizes/normal_font_size = 35
 text = "0"
 scroll_active = false
 vertical_alignment = 1
@@ -453,17 +462,13 @@ vertical_alignment = 1
 [node name="Smart_Quotes" type="RichTextLabel" parent="Control" unique_id=455382204]
 modulate = Color(1.2326523, 1.2326523, 1.2326523, 1)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -427.0
-offset_top = -249.0
-offset_right = 449.0
-offset_bottom = -129.0
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 160.0
+offset_top = 74.0
+offset_right = -160.0
+offset_bottom = 154.0
 grow_horizontal = 2
-grow_vertical = 2
 size_flags_horizontal = 0
 mouse_filter = 2
 theme_override_colors/default_color = Color(1, 0.8352941, 0.6627451, 1)
