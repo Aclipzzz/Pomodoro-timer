@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="7_5uqhi"]
-[ext_resource type="Resource" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" uid="uid://cocc4hy7mvdqu" path="res://Resources/TaskINFO.tres" id="7_12c36"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5uqhi"]
@@ -534,6 +534,21 @@ TitleText = NodePath("../Panel/TODO_Text_TITLE")
 Task_Detail_Panel = NodePath("../Panel")
 metadata/_edit_use_anchors_ = true
 
+[node name="Current_Session_txt" type="RichTextLabel" parent="ToDo/Todo" unique_id=1639429452]
+custom_minimum_size = Vector2(131.575, 19.745)
+clip_contents = false
+layout_mode = 0
+offset_left = 1.2548075
+offset_top = 2.509615
+offset_right = 165.63458
+offset_bottom = 22.586535
+offset_transform_scale = Vector2(0.525, 0.525)
+theme_override_fonts/normal_font = ExtResource("1_cguwc")
+theme_override_font_sizes/normal_font_size = 9
+text = "Your current TO-DO list task!"
+scroll_active = false
+autowrap_mode = 0
+
 [node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
 custom_minimum_size = Vector2(211.615, 0)
 custom_maximum_size = Vector2(160.185, -1)
@@ -559,7 +574,7 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -165.63458
-offset_top = 8.783653
+offset_top = 20.07692
 offset_bottom = 291.74274
 grow_horizontal = 0
 
