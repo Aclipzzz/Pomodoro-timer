@@ -7,7 +7,7 @@ bg_color = Color(0.29612803, 0.033162102, 0.033162102, 0.8039216)
 
 [node name="CloseCustomizePanel" type="Button" unique_id=1416990921 node_paths=PackedStringArray("LabelPan")]
 custom_minimum_size = Vector2(209.895, 0)
-custom_maximum_size = Vector2(209.895, -1)
+custom_maximum_size = Vector2(195.44, -1)
 offset_left = -104.0
 offset_top = -16.0
 offset_right = 105.89502

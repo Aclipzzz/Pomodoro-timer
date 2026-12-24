@@ -6,7 +6,8 @@
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_go42g"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_sreuk"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_tq6uv"]
-[ext_resource type="Resource" uid="uid://yuxh4whrjkjl" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Resource" uid="uid://1bbs1o1bi34b" path="res://Resources/TaskINFO.tres" id="7_12c36"]
+[ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="8_5uqhi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go42g"]
 bg_color = Color(0.02745098, 0.02745098, 0.02745098, 0.9411765)
@@ -425,13 +426,13 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
 custom_minimum_size = Vector2(209.895, 0)
-custom_maximum_size = Vector2(209.895, -1)
+custom_maximum_size = Vector2(195.44, -1)
 clip_contents = true
 layout_mode = 0
-offset_left = 155.59612
-offset_top = -100.3846
-offset_right = 365.49112
-offset_bottom = -77.3846
+offset_left = 115.44226
+offset_top = -60.23076
+offset_right = 310.88226
+offset_bottom = -37.23076
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
@@ -481,7 +482,6 @@ theme_override_font_sizes/font_size = 10
 text = "Done"
 
 [node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel"]]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -494,8 +494,7 @@ offset_right = 310.10498
 offset_bottom = 187.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-mouse_behavior_recursive = 1
+script = ExtResource("8_5uqhi")
 
 [node name="RichTextLabel2" type="RichTextLabel" parent="ToDo/Panel" unique_id=1206990604]
 layout_mode = 0
@@ -528,17 +527,31 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="ClosePanel" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=2131030500]
-custom_minimum_size = Vector2(63.155, -7.57)
+[node name="Closemenu" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=412814822]
+custom_minimum_size = Vector2(209.895, 0)
+custom_maximum_size = Vector2(195.44, -1)
+clip_contents = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Done"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "Close Menu"
 
-[node name="TaskComplete" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=2013327076]
-custom_minimum_size = Vector2(0, -7.57)
+[node name="MarkAsCompleteTask" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=1161138888]
+custom_minimum_size = Vector2(209.895, 0)
+custom_maximum_size = Vector2(195.44, -1)
+clip_contents = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "TaskComplete"
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+text = "Mark as complete"
 
 [connection signal="pressed" from="Control/Start_Timer_Section/Start Timer" to="." method="_on_start_timer_pressed"]
 [connection signal="timeout" from="Control/Timer" to="." method="_on_timer_timeout"]
@@ -552,3 +565,4 @@ text = "TaskComplete"
 [connection signal="pressed" from="Control/to-do nav" to="." method="_on_todo_nav_pressed"]
 [connection signal="pressed" from="ToDo/to-do nav" to="." method="_on_todo_nav_pressed"]
 [connection signal="pressed" from="ToDo/Todo/to-do adder/Create_ToDo_Button" to="ToDo/Todo" method="_on_create_to_do_button_pressed"]
+[connection signal="pressed" from="ToDo/Panel/HBoxContainer/Closemenu" to="ToDo/Panel" method="_on_closemenu_pressed"]

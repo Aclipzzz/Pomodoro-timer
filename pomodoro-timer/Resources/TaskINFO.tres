@@ -1,24 +1,16 @@
-[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://yuxh4whrjkjl"]
+[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://1bbs1o1bi34b"]
 
 [ext_resource type="Script" uid="uid://d22opkvcvxspk" path="res://Resources/Resource_Scripts/Task_Info.gd" id="1_e3ffy"]
 
 [resource]
 script = ExtResource("1_e3ffy")
 tasks = {
-"12312": {
-"Description": "",
+"Task2": {
+"Description": "kill myself",
 "done": false
 },
-"sadfs": {
-"Description": "vdf",
-"done": false
-},
-"sadfsadf": {
-"Description": "sdf",
-"done": false
-},
-"werwer": {
-"Description": "werwer",
+"task-1": {
+"Description": "Brush my teeth",
 "done": false
 }
 }
