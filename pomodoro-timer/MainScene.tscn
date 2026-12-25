@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://chxaowy01v1vk"]
 
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_p5x2j"]
-[ext_resource type="Resource" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
+[ext_resource type="Resource" uid="uid://be6cv1o5jgqky" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_3hf6u"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_4mcbk"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_mctxq"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_nm5af"]
-[ext_resource type="Resource" uid="uid://b6ewgll5fxjea" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
+[ext_resource type="Resource" uid="uid://btc3onluexkve" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/OnHover.tscn" id="8_8s4c3"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="9_3slyh"]
 [ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_xtmsi"]
@@ -569,7 +569,6 @@ theme_override_fonts/normal_font = ExtResource("3_3hf6u")
 theme_override_font_sizes/normal_font_size = 9
 text = "Your current TO-DO list task!"
 scroll_active = false
-autowrap_mode = 0
 
 [node name="CloseCustomizePanel" type="Button" parent="ToDo/Todo" unique_id=1402538821]
 custom_minimum_size = Vector2(211.615, 0)

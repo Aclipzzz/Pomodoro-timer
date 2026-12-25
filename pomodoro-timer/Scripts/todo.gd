@@ -46,7 +46,7 @@ func _CreateCard():
 	C_I.TitleText = Task_name.text
 	C_I.SubText = Task_Detail.text
 	C_I.position = Card_Placement.position
-	TaskSave._Add_task(Task_name.text, Task_Detail.text)
+	TaskSave._Add_task(Task_name.text, Task_Detail.text, false)
 	Card_Placement.add_child(C_I)
 	#print("wee")
 	Task_name.clear()

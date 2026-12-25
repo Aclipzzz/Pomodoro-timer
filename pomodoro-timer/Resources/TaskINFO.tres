@@ -1,13 +1,7 @@
-[gd_resource type="Resource" script_class="Task_Info" format=3]
+[gd_resource type="Resource" script_class="Task_Info" format=3 uid="uid://btc3onluexkve"]
 
-[ext_resource type="Script" path="res://Resources/Resource_Scripts/Task_Info.gd" id="1_e3ffy"]
+[ext_resource type="Script" uid="uid://d22opkvcvxspk" path="res://Resources/Resource_Scripts/Task_Info.gd" id="1_e3ffy"]
 
 [resource]
 script = ExtResource("1_e3ffy")
-tasks = {
-"adasd": {
-"Description": "23123123",
-"done": false
-}
-}
 metadata/_custom_type_script = "uid://d22opkvcvxspk"

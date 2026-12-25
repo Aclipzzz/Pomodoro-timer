@@ -8,13 +8,13 @@ const SAVE_PATH = "res://Resources/TaskINFO.tres"
 }
 
 
-func _Add_task(title: String, Description: String) -> void:
+func _Add_task(title: String, Description: String, Is_Done:bool) -> void:
 	if title.strip_edges() == "":
 		return
 	
 	tasks[title] = {
 		"Description": Description,
-		"done": false
+		"done": Is_Done
 	}
 	SaveTask()
 	pass
