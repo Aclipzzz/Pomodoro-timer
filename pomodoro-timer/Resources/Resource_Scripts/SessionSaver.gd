@@ -9,7 +9,7 @@ const SAVE_PATH = "res://Resources/SessionSaver.tres"
 func SaveSession(CurrentSession:int):
 	SaveTask()
 	if CurrentSession > HighestSession:
-		HighestSession = CurrentSession 
+		HighestSession = CurrentSession
 		SaveTask()
 		#print("Saved!")
 

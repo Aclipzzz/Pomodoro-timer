@@ -10,6 +10,14 @@ var has_Panel_opened:bool
 var session = 0
 var save_path := "user://player_data.ini"
 
+
+#var To_Do_TaskPanel: Panel
+#var tween: Tween
+#var control_parent: Control
+#var base_position: Vector2
+#var scale_on_hover: Vector2 = Vector2(1.08, 1.08)
+#var animation_duration: float = 0.25
+
 var Random_Motivation = [
   "The only way to do great work is to love what you do.",
   "Success is not final, failure is not fatal: it is the courage to continue that counts.",
@@ -27,3 +35,6 @@ var Random_Motivation = [
   "Success usually comes to those who are too busy to be looking for it.",
   "What you get by achieving your goals is not as important as what you become by achieving your goals."
 ];
+
+func _ready() -> void:
+	pass
