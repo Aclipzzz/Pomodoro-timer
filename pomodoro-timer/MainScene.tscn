@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://chxaowy01v1vk"]
 
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_p5x2j"]
-[ext_resource type="Resource" uid="uid://jxuvs1cm5cyl" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
+[ext_resource type="Resource" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_3hf6u"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_4mcbk"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_mctxq"]
@@ -148,6 +148,7 @@ vertical_alignment = 1
 one_shot = true
 
 [node name="Time_Selection_Section" type="HBoxContainer" parent="Control" unique_id=2111580100]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -225,6 +226,7 @@ text = "CustomTime"
 [node name="OnHoverTween2" parent="Control/Time_Selection_Section/CustomTime" unique_id=1043499514 instance=ExtResource("8_8s4c3")]
 
 [node name="Customize_TimePanel" type="Panel" parent="Control" unique_id=874211416 node_paths=PackedStringArray("Custom_Time_WARNING")]
+visible = false
 self_modulate = Color(1, 1, 1, 0.972549)
 layout_mode = 1
 anchors_preset = 8
@@ -632,6 +634,7 @@ theme_override_font_sizes/font_size = 15
 text = "Add Task"
 
 [node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel", "taskTitle"]]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
