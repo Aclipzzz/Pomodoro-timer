@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bcbgnskf0aeq5"]
 
 [ext_resource type="Script" uid="uid://r808ky4q7rca" path="res://Scripts/TODOTask_UI_button.gd" id="1_7w3yy"]
-[ext_resource type="Resource" uid="uid://cocc4hy7mvdqu" path="res://Resources/TaskINFO.tres" id="2_282iu"]
+[ext_resource type="Resource" uid="uid://c3a3auud1rd6a" path="res://Resources/TaskINFO.tres" id="2_282iu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_282iu"]
 bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
@@ -26,6 +26,7 @@ offset_transform_enabled = true
 theme_override_styles/normal = SubResource("StyleBoxFlat_282iu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_le6un")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+action_mode = 0
 text = "  "
 script = ExtResource("1_7w3yy")
 TaskSave = ExtResource("2_282iu")

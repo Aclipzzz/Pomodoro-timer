@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://chxaowy01v1vk"]
 
 [ext_resource type="Script" uid="uid://b5uermnrkext4" path="res://Scripts/TimerMan.gd" id="1_p5x2j"]
-[ext_resource type="Resource" uid="uid://crphbiy2xw0re" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
+[ext_resource type="Resource" uid="uid://cuu45fnex8ecd" path="res://Resources/SessionSaver.tres" id="2_yvb8b"]
 [ext_resource type="FontFile" uid="uid://cdy0p1h2iemh8" path="res://font/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_3hf6u"]
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_4mcbk"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_mctxq"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_nm5af"]
-[ext_resource type="Resource" uid="uid://4bxpmu5fks8t" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
+[ext_resource type="Resource" uid="uid://c3a3auud1rd6a" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
 [ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="8_8s4c3"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="9_3slyh"]
 [ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_xtmsi"]
@@ -29,6 +29,15 @@ bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3ffy"]
 bg_color = Color(0.02745098, 0.023529412, 0.023529412, 0.9372549)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p5x2j"]
+bg_color = Color(0.50657654, 0, 0.03562156, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yvb8b"]
+bg_color = Color(0.4013523, 0.097735666, 0.11891824, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hf6u"]
+bg_color = Color(0.513153, 0.13944457, 0.10471239, 1)
 
 [node name="Control" type="Control" unique_id=1237673615 node_paths=PackedStringArray("current_Session", "Highest_Session", "motivation", "Current_Time", "Custom_Time_WARNING", "Under_five_Sec_Remaining", "Timer_Over")]
 layout_mode = 3
@@ -340,6 +349,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CUSTOM_TIME_WARNING" type="RichTextLabel" parent="Control/Customize_TimePanel" unique_id=1286478110]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -609,7 +619,6 @@ theme_override_font_sizes/font_size = 15
 text = "Add Task"
 
 [node name="Panel" type="Panel" parent="ToDo" unique_id=797681700 groups=["TaskPanel", "taskTitle"]]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -667,10 +676,11 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
 theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
-theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
+theme_override_styles/normal = SubResource("StyleBoxFlat_p5x2j")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yvb8b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3hf6u")
 text = "X"
+icon_alignment = 1
 
 [node name="MarkAsCompleteTask" type="Button" parent="ToDo/Panel/HBoxContainer" unique_id=1161138888]
 custom_minimum_size = Vector2(171.525, 35.935)

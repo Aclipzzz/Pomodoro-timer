@@ -28,10 +28,10 @@ func _on_pressed() -> void:
 	Task_Descrip.text = SubText
 	Task_Title.text =TitleText
 	#print(we.text)
-	if has_Panel_opened == false:
+	if Global.has_Panel_opened == false:
 		LabelPan.visible = true
-		has_Panel_opened = true
+		Global.has_Panel_opened = true
 	elif has_Panel_opened == true:
 		LabelPan.visible = false
-		has_Panel_opened = false
+		Global.has_Panel_opened = false
 	pass # Replace with function body.
