@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bcbgnskf0aeq5"]
 
 [ext_resource type="Script" uid="uid://r808ky4q7rca" path="res://Scripts/TODOTask_UI_button.gd" id="1_7w3yy"]
-[ext_resource type="Resource" uid="uid://c3a3auud1rd6a" path="res://Resources/TaskINFO.tres" id="2_282iu"]
+[ext_resource type="Resource" path="res://Resources/TaskINFO.tres" id="2_282iu"]
+[ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/OnHover.tscn" id="3_le6un"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_282iu"]
 bg_color = Color(0.16862746, 0.20392157, 0.25882354, 1)
@@ -42,5 +43,8 @@ mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 10
 text = "asdasdasd"
 scroll_active = false
+
+[node name="OnHoverTween2" parent="." unique_id=1321173610 instance=ExtResource("3_le6un")]
+animation_mode = 1
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

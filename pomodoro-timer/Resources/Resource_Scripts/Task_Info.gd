@@ -30,6 +30,7 @@ func _Remove_Task(Title: String):
 		tasks.erase(Title)
 		SaveTask()
 		print("removed text")
+		Global.has_Panel_opened = false
 	else:
 		print("no tasks found")
 	pass

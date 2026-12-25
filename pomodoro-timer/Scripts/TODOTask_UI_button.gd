@@ -11,8 +11,15 @@ var SubText: String
 
 func _ready() -> void:
 	#Global.MarkComplete.connect(self._TaskMarkedDown)
+	Global.UpdatePosition.connect(_UpdatePos)
 	Global.MarkComplete.connect(self._TaskMarkedDown)
+	
 	Rich_Text.text = TitleText
+
+
+func _UpdatePos(wee: String):
+	Global.has_Panel_opened == false
+	pass
 
 func _TaskMarkedDown(completed_title: String):
 	print(completed_title)

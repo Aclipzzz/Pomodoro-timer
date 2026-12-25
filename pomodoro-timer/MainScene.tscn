@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://bsegpgxaibbf2" path="res://Scripts/customize_time_Manager.gd" id="4_4mcbk"]
 [ext_resource type="Script" uid="uid://bumlufvhlh7eb" path="res://Scripts/todo.gd" id="5_mctxq"]
 [ext_resource type="PackedScene" uid="uid://bcbgnskf0aeq5" path="res://prefabs/UI_Button.tscn" id="6_nm5af"]
-[ext_resource type="Resource" uid="uid://c3a3auud1rd6a" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
-[ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/task_detail_tween.tscn" id="8_8s4c3"]
+[ext_resource type="Resource" path="res://Resources/TaskINFO.tres" id="7_x0cd2"]
+[ext_resource type="PackedScene" uid="uid://ba05ohfxidujy" path="res://Resources/Tween_Scene/OnHover.tscn" id="8_8s4c3"]
 [ext_resource type="Script" uid="uid://dg7qg5tidmsox" path="res://Scripts/Task_Panel.gd" id="9_3slyh"]
 [ext_resource type="AudioStream" uid="uid://ubpgiwgx6fr" path="res://Audio/FinalCountDown.mp3" id="10_xtmsi"]
 [ext_resource type="AudioStream" uid="uid://cdtxtbxddw460" path="res://Audio/RINGING.mp3" id="11_anuui"]
@@ -118,6 +118,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "Open menu"
 
+[node name="OnHoverTween2" parent="Control/Start_Timer_Section/Start Timer" unique_id=1321173610 instance=ExtResource("8_8s4c3")]
+
 [node name="Current_Time" type="RichTextLabel" parent="Control" unique_id=472113430]
 modulate = Color(1.2326523, 1.2326523, 1.2326523, 1)
 layout_mode = 1
@@ -175,6 +177,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_rxm5d")
 text = "10 Minutes"
 
+[node name="OnHoverTween2" parent="Control/Time_Selection_Section/10 Minutes" unique_id=162193066 instance=ExtResource("8_8s4c3")]
+
 [node name="VBoxContainer" type="VBoxContainer" parent="Control/Time_Selection_Section" unique_id=1960925354]
 layout_mode = 2
 theme_override_constants/separation = 27
@@ -191,6 +195,8 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "20 Minutes"
 icon_alignment = 1
 
+[node name="OnHoverTween2" parent="Control/Time_Selection_Section/VBoxContainer/20 minutes" unique_id=1160601837 instance=ExtResource("8_8s4c3")]
+
 [node name="PauseTime" type="Button" parent="Control/Time_Selection_Section/VBoxContainer" unique_id=1490863857]
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
@@ -203,6 +209,8 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 toggle_mode = true
 text = "Pause"
 
+[node name="OnHoverTween2" parent="Control/Time_Selection_Section/VBoxContainer/PauseTime" unique_id=404773927 instance=ExtResource("8_8s4c3")]
+
 [node name="CustomTime" type="Button" parent="Control/Time_Selection_Section" unique_id=173806949]
 custom_minimum_size = Vector2(400, 70)
 layout_mode = 2
@@ -214,8 +222,9 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "CustomTime"
 
+[node name="OnHoverTween2" parent="Control/Time_Selection_Section/CustomTime" unique_id=1043499514 instance=ExtResource("8_8s4c3")]
+
 [node name="Customize_TimePanel" type="Panel" parent="Control" unique_id=874211416 node_paths=PackedStringArray("Custom_Time_WARNING")]
-visible = false
 self_modulate = Color(1, 1, 1, 0.972549)
 layout_mode = 1
 anchors_preset = 8
@@ -252,6 +261,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 text = "  X  "
 
+[node name="OnHoverTween2" parent="Control/Customize_TimePanel/TopNav/CloseCustomizePanel" unique_id=702437552 instance=ExtResource("8_8s4c3")]
+
 [node name="BottomNav" type="HBoxContainer" parent="Control/Customize_TimePanel" unique_id=329987642]
 layout_mode = 1
 anchors_preset = 12
@@ -278,6 +289,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_5uqhi")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_b3dy1")
 theme_override_styles/hover = SubResource("StyleBoxFlat_b3dy1")
 text = "Done"
+
+[node name="OnHoverTween2" parent="Control/Customize_TimePanel/BottomNav/Custom_Singal_Done" unique_id=802525409 instance=ExtResource("8_8s4c3")]
 
 [node name="Time_Selector_Text" type="HBoxContainer" parent="Control/Customize_TimePanel" unique_id=685101385]
 custom_minimum_size = Vector2(100, 4.045)
@@ -572,7 +585,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gaq5w")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gaq5w")
 
-[node name="TaskDetailTween" parent="ToDo/Todo/CloseCustomizePanel" unique_id=1321173610 instance=ExtResource("8_8s4c3")]
+[node name="TaskDetailTween" parent="ToDo/Todo/CloseCustomizePanel" unique_id=362116155 instance=ExtResource("8_8s4c3")]
 
 [node name="UI_Nav" type="VBoxContainer" parent="ToDo/Todo" unique_id=1423729]
 clip_contents = true

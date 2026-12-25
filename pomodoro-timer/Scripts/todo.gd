@@ -73,10 +73,12 @@ func _TaskMarkedDown():
 
 func _on_create_to_do_button_pressed() -> void:
 	_CreateCard()
+	Global.UpdatePosition.emit()
 
 
 func _on_mark_as_complete_task_pressed() -> void:
 	#print(Task_name.text)
+	Global.UpdatePosition.emit()
 	Global.MarkComplete.emit(TitleText.text)
 	TaskSave._Remove_Task(TitleText.text)
 	Task_Detail_Panel.visible = false

@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://djgjt77ensuuu" path="res://Scripts/Tween/Tween_Script/task_detail_tween.gd" id="1_ypriq"]
 
-[node name="TaskDetailTween" type="Node" unique_id=1321173610]
+[node name="OnHoverTween" type="Node" unique_id=1321173610]
 script = ExtResource("1_ypriq")
