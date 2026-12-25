@@ -1,5 +1,5 @@
 
-# We have all seena Pomodoro
+# We have all seen a Pomodoro
 *but what about one made in Godot?*
 
 I have made this tool with the sole purpose of making a todo + pomodoro tool in Godot. It is still very much work in progress but it is very good if you want to use it for only studying. It's not much but it gets the job done!
